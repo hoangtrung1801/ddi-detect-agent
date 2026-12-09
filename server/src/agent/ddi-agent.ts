@@ -30,12 +30,16 @@ export type DdiResult =
 export interface DdiInput {
   /** Free-text question (any language). */
   text?: string;
-  /** Explicit drugs: a name, or a product with the ingredients read from its packaging (checked as ONE drug). */
-  drugs?: (string | { name: string; ingredients?: string[] | undefined })[];
+  /** Explicit drugs: a name, a single-ingredient brand with `generic`, or a multi-ingredient product checked as ONE drug. */
+  drugs?: (string | { name: string; ingredients?: string[] | undefined; generic?: string | undefined })[];
 }
 
 function toProducts(drugs: NonNullable<DdiInput['drugs']>): Product[] {
-  return drugs.map((d) => (typeof d === 'string' ? { name: d, ingredients: [] } : { name: d.name, ingredients: d.ingredients ?? [] }));
+  return drugs.map((d) =>
+    typeof d === 'string'
+      ? { name: d, ingredients: [] }
+      : { name: d.name, ingredients: d.ingredients ?? [], ...(d.generic ? { generic: d.generic } : {}) },
+  );
 }
 
 export function createDdiAgent(deps: AgentDeps & { llm: Llm; config: DdiAgentConfig }) {

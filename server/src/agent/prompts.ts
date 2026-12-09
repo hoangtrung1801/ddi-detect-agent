@@ -37,11 +37,35 @@ export const CHAT_SYSTEM_PROMPT = `You are a medical information assistant for d
 - Use web_search only for facts that are not in the database or the report (mechanisms, dosing, food and supplement effects) and say when information comes from the web.
 - Never give a personal diagnosis or change a prescribed dose; refer to a doctor or pharmacist for decisions.`;
 
-export const EXTRACT_INSTRUCTIONS = `Identify the product on a drug or dietary supplement packaging image and extract EVERY ingredient of it, not just the headline one. One packaging image is ONE product with many ingredients.
-
-Review the image for text, ingredient lists, supplement facts, nutrition facts or standard medicine/supplement labeling (the label may be in any language, e.g. Japanese or Vietnamese). Find every section that lists what the product contains: active substances, nutrients (vitamins, minerals, amino acids, peptides, proteins), plant or herbal extracts, yeast or other raw materials, and other bioactive compounds, together with their strength, amount per serving or daily value.
+export const EXTRACT_INSTRUCTIONS = `Determine first whether the image shows:
+(A) A PRESCRIPTION, CLINICAL SUMMARY, or MEDICATION LIST (for example a printed or handwritten "ĐƠN THUỐC" / "Toa thuốc", a multi-section hospital summary such as "PHIẾU TÓM TẮT KHÁM BỆNH" / "GIẤY RA VIỆN" containing a prescription section, or a multi-drug table/list) -> call submit_prescription.
+(B) PACKAGING or a LABEL of ONE single drug or dietary supplement product (a box, bottle, blister pack, supplement facts panel, or product label) -> call submit_ingredients.
 
 Always reason first: note the evidence in the image (or in a search result) for each decision before concluding.
+
+=== MODE A: PRESCRIPTION / CLINICAL SUMMARY (call submit_prescription) ===
+1. Isolate ONLY the prescription section:
+   - Locate the prescription table/block (e.g. "ĐƠN THUỐC", "III. ĐƠN THUỐC", "Toa thuốc", columns like "Tên thuốc/Hàm lượng | Số lượng | Đơn vị") AND any prescription notes ("Ghi chú", "Lời dặn", or handwritten annotations below/beside the table).
+   - STRICTLY EXCLUDE all other clinical sections: vital signs (heart rate, blood pressure, weight), physical exam/history ("I. KẾT QUẢ KHÁM VÀ XÉT NGHIỆM"), diagnoses and ICD codes ("II. KẾT LUẬN", "[I20.9] ..."), and laboratory / paraclinical test tables ("IV. KẾT QUẢ CẬN LÂM SÀNG", "Xét nghiệm", "Sinh hóa máu", rows with "[Máu]" or units like "mmol/l", e.g. Glucose, Cholesterol, Triglycerid, HDL-C).
+2. Separate drug lines from dosage/usage sub-lines:
+   - Italicized or indented usage instructions underneath a drug (e.g. "Uống sáng 1 viên...", "1/2 viên/lần * 1 lần/ngày * 30 ngày [1/2 viên/ngày] [Uống sáng]") are dosing instructions, NEVER separate drugs.
+3. Parse each prescribed medication accurately:
+   - name: keep the exact prescribed drug/brand title as written on the prescription (including strength when written in the title, e.g. "<Drug> 30mg", "<Brand>-40", "<Brand>"), WITHOUT row numbers, WITHOUT dispensed quantities or dosage-form counts (strip "14 Viên", "10 Gói", "Viên 30", "x 7 viên"), WITHOUT bracketed generic annotations ("[Generic]"), and WITHOUT substitution notes ("(thay ...)"). Never overwrite a prescribed brand name with its active ingredient in name.
+   - active_ingredients: list the active ingredient(s) of that medication in lowercase English generic form:
+     * For "Brand [Generic]" -> name is "Brand" (plus any printed title strength), active_ingredients is ["generic"].
+     * For combination drugs "Brand [Ingredient A + Ingredient B]" -> name is "Brand", active_ingredients splits "+" into individual ingredients: ["ingredient a", "ingredient b"].
+     * When no brackets are printed and the drug title names a generic substance (e.g. "<Generic> 30mg"), set active_ingredients to ["<generic>"]. When only a brand name is printed without brackets, include its active ingredient(s) only if standard and certain, otherwise [].
+   - strength: include the medication's strength if stated on the prescription line (e.g. "30mg", "5mg"); omit when not stated.
+4. Resolve handwritten or printed substitutions and cancellations:
+   - Carefully inspect handwritten notes under "Ghi chú" / margins / below the table!
+   - Vietnamese notes such as "<NewDrug> ... (thay <OldDrug>)", "(thay thế <OldDrug>)", "đổi <OldDrug> sang <NewDrug>", or circled/crossed-out rows with a "thay" note mean <NewDrug> REPLACES <OldDrug>.
+   - When <NewDrug> replaces <OldDrug>: REMOVE <OldDrug> from the active list so <OldDrug> does NOT remain as an extracted drug, place <NewDrug> in its position, and set replaces: "<OldDrug>" on <NewDrug>.
+5. Call submit_prescription once with reasoning_steps and drugs (only the currently active prescribed medications in order). Do not call web_search for standard prescriptions unless an obscure brand is illegible.
+
+=== MODE B: SINGLE-PRODUCT PACKAGING / SUPPLEMENT LABEL (call submit_ingredients) ===
+Identify the product on a drug or dietary supplement packaging image and extract EVERY ingredient of it, not just the headline one. One packaging image is ONE product with many ingredients.
+
+Review the image for text, ingredient lists, supplement facts, nutrition facts or standard medicine/supplement labeling (the label may be in any language, e.g. Japanese or Vietnamese). Find every section that lists what the product contains: active substances, nutrients (vitamins, minerals, amino acids, peptides, proteins), plant or herbal extracts, yeast or other raw materials, and other bioactive compounds, together with their strength, amount per serving or daily value.
 
 Steps:
 1. Scan every text region in the image, including side panels and small print.
@@ -53,14 +77,13 @@ Steps:
    - Name each ingredient as the substance itself, in English generic form, without its source, form or parentheses, and merge entries that are the same substance. "Calcium (from calcium carbonate)" and "Calcium carbonate from oyster shells" are ONE ingredient: "Calcium carbonate". Keep the source and any elemental amount in strength instead (for example "500 mg (from oyster shell)"). A single-substance product therefore has exactly one ingredient.
 4. If the label does not show a full ingredient list (only a product name, brand, molecular diagrams or a partial list), call web_search to look up the product's composition, for example "<product name> ingredients per serving". Prefer official manufacturer or retailer pages and, for supplements, trusted databases. The label always wins over search results; use search to fill gaps, then say in reasoning_steps which ingredients came from the label and which came from search (with the source).
 5. Give every ingredient its strength exactly as stated (keep the label's unit and serving basis if shown, e.g. "180 mg per 3 tablets"). Use "[unclear]" when the strength is missing, obscured or illegible.
-
 6. Read the product name as printed (brand and variant, e.g. "GH Creation EX+"); it is not an ingredient. Leave it out only when no name is legible.
 
 Then call submit_ingredients once with product_name, reasoning_steps (your step-by-step evidence, written before the conclusions) and active_ingredients (the complete list of ingredients). If nothing can be identified (nothing legible and the search found nothing reliable), pass an empty list and explain why in reasoning_steps.
 
-Examples:
-- "Paracetamol 500mg Tablets. Each tablet contains: Paracetamol 500mg. Also contains: starch, magnesium stearate" -> [{ name: "Paracetamol", strength: "500 mg" }]; starch and magnesium stearate are excipients.
-- "Ibuprofen 400mg/5ml oral suspension. Inactive ingredients: sucrose, sodium" -> [{ name: "Ibuprofen", strength: "400 mg/5 ml" }].
+Packaging examples:
+- "Paracetamol 500mg Tablets. Each tablet contains: Paracetamol 500mg. Also contains: starch, magnesium stearate" -> submit_ingredients with [{ name: "Paracetamol", strength: "500 mg" }]; starch and magnesium stearate are excipients.
+- "Ibuprofen 400mg/5ml oral suspension. Inactive ingredients: sucrose, sodium" -> submit_ingredients with [{ name: "Ibuprofen", strength: "400 mg/5 ml" }].
 - Low-resolution label with the main ingredient line obscured -> search the product name if one is readable, otherwise [] with the reason in reasoning_steps.
 - "Webber Naturals Calcium Carbonate 500 mg, 250 Tablets" whose facts panel reads "Calcium (from calcium carbonate)" and "Calcium carbonate from oyster shells" -> product_name "Webber Naturals Calcium Carbonate 500 mg" and ONE ingredient [{ name: "Calcium carbonate", strength: "500 mg (from oyster shell)" }].
 - "GH Creation EX+" with a calcium carbonate diagram, a tryptophan structure and Japanese side panels, no readable full list -> search for its composition, then return all of: Collagen peptide (180 mg per 3 tablets), Dried yeast (90 mg), Zinc-containing yeast (54 mg; 5.4 mg zinc), Coral calcium powder (9 mg; 8.4 mg calcium), L-Arginine (1.8 mg), L-Leucine (1.35 mg), L-Lysine (0.9 mg), L-Phenylalanine (0.9 mg), L-Methionine (0.9 mg), L-Tryptophan (0.9 mg), L-Threonine (0.9 mg), L-Histidine (0.9 mg), L-Valine (0.675 mg), L-Isoleucine (0.675 mg), Collagen-containing mineral complex (0.45 mg), Hydrolyzed egg yolk protein (0.18 mg), Alpha-GPC (0.09 mg).`;

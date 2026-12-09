@@ -26,12 +26,23 @@ export interface StatsResponse {
   active_sessions: number;
 }
 
+export interface ExtractedPrescriptionDrug {
+  name: string;
+  active_ingredients: string[];
+  strength?: string;
+  replaces?: string;
+}
+
 export interface DrugNamesFromImageResponse {
-  /** Flat ingredient names (kept for older clients). */
+  /** Flat drug or ingredient names (kept for older clients). */
   result: string[];
-  /** The one product on the packaging, when its name is legible. */
+  /** Image document type: single product packaging vs multi-drug prescription / clinical summary. */
+  kind?: "packaging" | "prescription";
+  /** The one product on the packaging, when its name is legible (null for prescriptions). */
   product_name?: string | null;
   ingredients?: { name: string; strength?: string }[];
+  /** Structured active prescribed medications when kind === "prescription". */
+  drugs?: ExtractedPrescriptionDrug[];
   evidences?: { url: string; title: string; query: string }[];
   timestamp: string;
 }
@@ -225,8 +236,8 @@ export interface GraphPairDetail {
   urls: string[];
 }
 
-/** A drug name, or a product (e.g. a supplement read from a photo) whose ingredients are checked as one drug. */
-export type DrugInput = string | { name: string; ingredients: string[] };
+/** A drug name, a single-ingredient brand with `generic`, or a multi-ingredient product checked as one drug. */
+export type DrugInput = string | { name: string; ingredients?: string[]; generic?: string };
 
 export const v2API = {
   /** The named drugs plus their most-connected partners; with no drugs, the database's hubs. */

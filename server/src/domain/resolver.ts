@@ -2,6 +2,7 @@ import { normName } from '../util/norm.ts';
 import type { DrugDb } from './drug-db.ts';
 import type { Embedder } from './embedder.ts';
 import { buildAliasMap } from './aliases.ts';
+import { splitComboIngredients } from './prescription.ts';
 
 export type ResolveMethod = 'exact' | 'alias' | 'vector' | 'none';
 
@@ -66,6 +67,14 @@ export function ingredientVariants(raw: string): string[] {
   return out.filter((v) => v && !seen.has(v.toLowerCase()) && seen.add(v.toLowerCase()));
 }
 
+/** Extract a single active ingredient from "[Generic]" notation (e.g. "Vaslor-40 [Atorvastatin]" -> "atorvastatin"); skip "+" combos. */
+function bracketedSingleGeneric(s: string): string | undefined {
+  const m = /\[([^\]]+)\]/.exec(s);
+  if (!m) return undefined;
+  const parts = splitComboIngredients(m[1]!);
+  return parts.length === 1 ? parts[0] : undefined;
+}
+
 export class Resolver {
   readonly #db: DrugDb;
   readonly #vectors: VectorIndex | null;
@@ -104,7 +113,8 @@ export class Resolver {
       method,
       alternatives: [],
     });
-    const candidates = [input, guess, cleanName(input), guess ? cleanName(guess) : undefined].filter(
+    const bracketGuess = !guess ? bracketedSingleGeneric(input) : undefined;
+    const candidates = [input, guess, cleanName(input), guess ? cleanName(guess) : undefined, bracketGuess].filter(
       (x): x is string => !!x && x.length > 0,
     );
     for (const c of candidates) {

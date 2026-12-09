@@ -2,6 +2,7 @@ import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 import type { AgentTool } from '@earendil-works/pi-agent-core';
 import { Type, type Static } from 'typebox';
+import { normalizePrescribedDrugs, type PrescribedDrug } from '../domain/prescription.ts';
 import type { Llm } from '../llm/models.ts';
 import { assertVisionModel } from '../llm/models.ts';
 import type { WebSearchFn } from '../llm/web-search.ts';
@@ -30,16 +31,64 @@ const IngredientsParams = Type.Object({
 });
 type Ingredients = Static<typeof IngredientsParams>;
 
+const PrescriptionParams = Type.Object({
+  reasoning_steps: Type.Optional(
+    Type.Array(Type.String(), {
+      description:
+        'Step-by-step evidence from the image: which section is the prescription, which non-prescription sections/labs/usage lines were ignored, and any handwritten substitution notes resolved.',
+    }),
+  ),
+  drugs: Type.Array(
+    Type.Object({
+      name: Type.String({
+        description:
+          'Prescribed medication title as written on the prescription (keep title strength if printed, strip row numbers, dispensed counts/units, bracketed generics, and substitution notes).',
+      }),
+      active_ingredients: Type.Optional(
+        Type.Array(
+          Type.String({
+            description: 'Lowercase English generic active ingredient; split "+" combinations into separate entries.',
+          }),
+        ),
+      ),
+      strength: Type.Optional(Type.String({ description: 'Stated medication strength when printed, e.g. "30mg" or "5mg".' })),
+      replaces: Type.Optional(
+        Type.String({
+          description: 'Earlier listed medication name replaced by this entry when a substitution note (e.g. "thay ...") is present.',
+        }),
+      ),
+    }),
+    { description: 'Active prescribed medications in prescription order after applying any substitutions or cancellations.' },
+  ),
+});
+type PrescriptionSubmission = Static<typeof PrescriptionParams>;
+
 function makeSubmitTool(onSubmit: (i: Ingredients) => void): AgentTool<typeof IngredientsParams, Ingredients> {
   return {
     name: 'submit_ingredients',
     label: 'Submit ingredients',
     description:
-      'Submit the product name and ALL its ingredients, from the label and any web search (empty list if none can be identified). One packaging image is one product.',
+      'For a single-product packaging or supplement label image: submit the product name and ALL its ingredients, from the label and any web search (empty list if none can be identified).',
     parameters: IngredientsParams,
     execute: async (_id, params) => {
       onSubmit(params);
       return { content: [{ type: 'text', text: 'Ingredients accepted.' }], details: params, terminate: true };
+    },
+  };
+}
+
+function makeSubmitPrescriptionTool(
+  onSubmit: (rx: PrescriptionSubmission) => void,
+): AgentTool<typeof PrescriptionParams, PrescriptionSubmission> {
+  return {
+    name: 'submit_prescription',
+    label: 'Submit prescription medications',
+    description:
+      'For a prescription, clinical summary (e.g. Phiếu tóm tắt khám bệnh), or multi-drug medication list: submit only the active prescribed medications after filtering non-prescription sections/usage lines and resolving substitutions.',
+    parameters: PrescriptionParams,
+    execute: async (_id, params) => {
+      onSubmit(params);
+      return { content: [{ type: 'text', text: 'Prescription medications accepted.' }], details: params, terminate: true };
     },
   };
 }
@@ -134,19 +183,23 @@ export function createExtractAgent(deps: ExtractAgentDeps) {
   assertVisionModel(model);
   const timeoutMs = deps.timeoutMs ?? 90_000;
   return {
-    /** Looks at the image, optionally searches the web, then submits. Returns ingredient names in label order, de-duplicated. */
+    /** Looks at the image (prescription or product packaging), optionally searches the web, then submits. */
     async extract(
       image: ImageData,
       signal?: AbortSignal,
     ): Promise<{
-      /** The packaged product as printed on the label, when readable. */
+      kind: 'packaging' | 'prescription';
+      /** The packaged product as printed on the label, when readable (null for prescriptions). */
       product: string | null;
       names: string[];
       ingredients: Ingredients['active_ingredients'];
+      /** Structured prescribed medications when kind === 'prescription'. */
+      drugs: PrescribedDrug[];
       reasoning: string[];
       evidences: Evidence[];
     }> {
       let submitted: Ingredients | undefined;
+      let submittedRx: PrescriptionSubmission | undefined;
       // Every source returned by a search in this run, first query wins per URL.
       const found = new Map<string, Evidence>();
       const webSearch: WebSearchFn | undefined = deps.webSearch
@@ -161,15 +214,44 @@ export function createExtractAgent(deps: ExtractAgentDeps) {
           llm: deps.llm,
           modelId: deps.model,
           systemPrompt: EXTRACT_INSTRUCTIONS,
-          tools: [...(webSearch ? [makeWebSearchTool(webSearch)] : []), makeSubmitTool((i) => (submitted = i))],
+          tools: [
+            ...(webSearch ? [makeWebSearchTool(webSearch)] : []),
+            makeSubmitPrescriptionTool((rx) => (submittedRx = rx)),
+            makeSubmitTool((i) => (submitted = i)),
+          ],
           thinking: deps.reasoningEffort ?? 'off',
           maxTurns: deps.maxTurns ?? 6,
           timeoutMs,
           ...(signal ? { signal } : {}),
         },
-        'Extract every ingredient from this packaging image.',
+        'Inspect this image. If it is a prescription, clinical summary, or medication list, extract only the active prescribed medications via submit_prescription. If it is a single product package or supplement label, extract every ingredient via submit_ingredients.',
         [{ type: 'image', data: image.data, mimeType: image.mimeType }],
       );
+      if (submittedRx) {
+        const drugs = normalizePrescribedDrugs(submittedRx.drugs, submittedRx.reasoning_steps ?? []);
+        const seenIng = new Set<string>();
+        const ingredients: Ingredients['active_ingredients'] = [];
+        for (const d of drugs) {
+          for (const ing of d.active_ingredients) {
+            if (!seenIng.has(ing)) {
+              seenIng.add(ing);
+              ingredients.push({
+                name: ing,
+                ...(d.active_ingredients.length === 1 && d.strength ? { strength: d.strength } : {}),
+              });
+            }
+          }
+        }
+        return {
+          kind: 'prescription',
+          product: null,
+          names: drugs.map((d) => d.name),
+          ingredients,
+          drugs,
+          reasoning: submittedRx.reasoning_steps ?? [],
+          evidences: [...found.values()],
+        };
+      }
       if (!submitted) {
         if (out.stop === 'error') throw new Error(out.errorMessage ?? 'LLM call error');
         if (out.stop === 'timeout') throw new Error(`Extraction did not finish within ${timeoutMs} ms`);
@@ -188,9 +270,11 @@ export function createExtractAgent(deps: ExtractAgentDeps) {
         }
       }
       return {
+        kind: 'packaging',
         product: submitted.product_name?.trim() || null,
         names,
         ingredients,
+        drugs: [],
         reasoning: submitted.reasoning_steps ?? [],
         evidences: [...found.values()],
       };

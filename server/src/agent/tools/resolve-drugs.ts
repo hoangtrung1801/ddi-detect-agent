@@ -26,8 +26,11 @@ export function makeResolveDrugsTool(ctx: RunContext): AgentTool<typeof Params> 
     execute: async (_id, params) => {
       // Multi-ingredient products are resolved ingredient by ingredient from the request itself.
       const productNames = new Set(ctx.products.filter((p) => p.ingredients.length).map((p) => normName(p.name)));
+      const genericByInput = new Map(ctx.products.filter((p) => p.generic).map((p) => [normName(p.name), p.generic!]));
       const plain = params.drugs.filter((d) => !productNames.has(normName(d.input)));
-      const resolved = await Promise.all(plain.map((d) => ctx.deps.resolver.resolve(d.input, d.generic_guess)));
+      const resolved = await Promise.all(
+        plain.map((d) => ctx.deps.resolver.resolve(d.input, d.generic_guess ?? genericByInput.get(normName(d.input)))),
+      );
       resolved.forEach((r) => ctx.addResolved(r));
       if (ctx.grouped) {
         await ctx.resolveMembers();

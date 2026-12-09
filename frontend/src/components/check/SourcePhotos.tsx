@@ -6,6 +6,7 @@ export function photoReading(p: PhotoEntry): string {
   if (p.status === "loading") return "Đang đọc…";
   if (p.status === "error") return "Không đọc được ảnh";
   if (!p.names.length) return "Không đọc được tên thuốc nào";
+  if (p.kind === "prescription") return p.names.length > 1 ? `Đơn thuốc (${p.names.length} thuốc): ${p.names.join(", ")}` : p.names[0]!;
   return p.names.length > 1 ? `${p.product ?? "1 sản phẩm"}: ${p.names.join(", ")}` : p.names[0]!;
 }
 

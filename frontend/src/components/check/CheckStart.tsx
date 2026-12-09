@@ -147,11 +147,15 @@ export const CheckStart = forwardRef<HTMLInputElement, CheckStartProps>(function
                       </span>
                     )}
                     {p.status === "done" &&
-                      (p.names.length > 1
-                        ? `Đọc được: ${p.product ?? "1 sản phẩm"} · ${p.names.length} thành phần`
-                        : p.names.length
-                          ? `Đọc được: ${p.names[0]}`
-                          : "Không đọc được tên thuốc nào")}
+                      (p.kind === "prescription"
+                        ? p.names.length
+                          ? `Đọc được đơn thuốc (${p.names.length} thuốc): ${p.names.join(", ")}`
+                          : "Không đọc được tên thuốc nào"
+                        : p.names.length > 1
+                          ? `Đọc được: ${p.product ?? "1 sản phẩm"} · ${p.names.length} thành phần`
+                          : p.names.length
+                            ? `Đọc được: ${p.names[0]}`
+                            : "Không đọc được tên thuốc nào")}
                     {p.status === "error" && <span className="text-sev-major">{p.error ?? "Không đọc được ảnh"}</span>}
                   </div>
                 </div>

@@ -59,6 +59,7 @@ const V2DrugSchema = Type.Union([
   Type.Object({
     name: Type.String({ minLength: 1 }),
     ingredients: Type.Optional(Type.Array(Type.String({ minLength: 1 }), { maxItems: 60 })),
+    generic: Type.Optional(Type.String({ minLength: 1 })),
   }),
 ]);
 export const V2InteractionsRequestSchema = Type.Union([

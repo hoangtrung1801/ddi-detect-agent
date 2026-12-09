@@ -1,0 +1,24 @@
+BỆNH VIỆN QUÂN Y 17
+Khoa Nội Tiêu hóa – HHTM
+
+ĐƠN THUỐC
+
+Họ và tên: [REDACTED]          Tuổi: [REDACTED]          Giới tính: [REDACTED]
+Địa chỉ: [REDACTED]
+Đối tượng: DV
+Chẩn đoán bệnh: Viêm dạ dày
+Bệnh kèm theo:
+
+STT | Tên thuốc/Hàm lượng | Số lượng | Đơn vị
+1 | Omeprazole 20mg | 14 | Viên
+Uống sáng 1 viên chiều 1 viên trước ăn 30p
+2 | Phosphalugel | 10 | Gói
+Uống sáng 1 gói chiều 1 gói sau ăn 1h
+
+Bác sĩ khám bệnh
+[REDACTED]
+
+Ghi chú
+- SĐT BS: [REDACTED]
+- Lansoprazole 30mg x 7 viên (Thay Omeprazole)
+  Uống sáng 1 viên trước ăn 30p

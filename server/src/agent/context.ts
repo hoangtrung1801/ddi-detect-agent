@@ -7,10 +7,11 @@ import type { DrugLabel } from '../domain/drug-labels.ts';
 import type { EvidenceSource, InteractionReport } from '../schemas/report.ts';
 import type { ProgressSink } from './progress.ts';
 
-/** One requested drug. A product (e.g. a supplement read from a photo) lists its ingredients; a plain drug has none. */
+/** One requested drug. A product (e.g. a supplement or combo drug) lists its ingredients; a single-ingredient brand may carry `generic`. */
 export interface Product {
   name: string;
   ingredients: string[];
+  generic?: string | undefined;
 }
 
 export interface IngredientPair {
@@ -86,7 +87,7 @@ export class RunContext {
         if (this.#byInput.has(normName(p.name))) return [];
         return [
           (async () => {
-            this.addResolved(await this.deps.resolver.resolve(p.name));
+            this.addResolved(await this.deps.resolver.resolve(p.name, p.generic));
           })(),
         ];
       }),

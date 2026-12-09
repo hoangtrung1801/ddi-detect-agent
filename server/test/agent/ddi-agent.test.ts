@@ -386,4 +386,24 @@ describe('DDI agent: multi-ingredient products', () => {
     expect(r.report.pairs[0]).toMatchObject({ status: 'interaction' });
     expect(r.report.pairs[0]!.ingredient_pairs).toEqual([expect.objectContaining({ a: 'Acetaminophen', b: 'Warfarin' })]);
   });
+
+  it('resolves a prescription combining a "+" combo brand and a single-ingredient brand with extracted generic', async () => {
+    const env = await makeAgentEnv();
+    env.setResponses([call('check_interactions', { drugs: [] }), call('submit_report', draft([]))]);
+    const r = await env.agent.run({
+      drugs: [
+        { name: 'ComboCardio', ingredients: ['acetaminophen', 'cetirizine'] },
+        { name: 'BrandCoag-40', generic: 'warfarin' },
+      ],
+    });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.report.drugs.map((d) => [d.input, d.dbName])).toEqual([
+      ['ComboCardio', 'ComboCardio'],
+      ['BrandCoag-40', 'Warfarin'],
+    ]);
+    expect(r.report.pairs).toHaveLength(1);
+    expect(r.report.pairs[0]).toMatchObject({ a: 'ComboCardio', b: 'Warfarin', status: 'interaction' });
+    expect(r.report.pairs[0]!.ingredient_pairs).toEqual([expect.objectContaining({ a: 'Acetaminophen', b: 'Warfarin' })]);
+  });
 });

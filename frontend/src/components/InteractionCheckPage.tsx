@@ -12,7 +12,14 @@ import { MAX_DRUGS, type DrugEntry, type PhotoEntry, type ProductKind } from "@/
 let nextId = 0;
 const newId = () => `e${++nextId}`;
 const norm = (s: string) => s.trim().toLowerCase();
-const toInputs = (list: DrugEntry[]): DrugInput[] => list.map((d) => (d.ingredients?.length ? { name: d.name, ingredients: d.ingredients } : d.name));
+const toInputs = (list: DrugEntry[]): DrugInput[] =>
+  list.map((d) =>
+    d.ingredients?.length
+      ? { name: d.name, ingredients: d.ingredients }
+      : d.generic
+        ? { name: d.name, generic: d.generic }
+        : d.name,
+  );
 
 interface InteractionCheckPageProps {
   /** Drugs to pre-fill and check immediately, e.g. from the medicine cabinet. */
@@ -69,11 +76,20 @@ export function InteractionCheckPage({ initialDrugs, onRequireLogin, onOpenGraph
     if (showResult) setStale(true);
   };
 
-  const addDrug = (name: string, source?: string, ingredients?: string[], kind?: ProductKind) =>
+  const addDrug = (name: string, source?: string, ingredients?: string[], kind?: ProductKind, generic?: string) =>
     changeDrugs((prev) =>
       prev.length >= MAX_DRUGS || prev.some((d) => norm(d.name) === norm(name))
         ? prev
-        : [...prev, { id: newId(), name, source, ...(ingredients?.length ? { ingredients, kind: kind ?? "multi" } : {}) }],
+        : [
+            ...prev,
+            {
+              id: newId(),
+              name,
+              source,
+              ...(generic ? { generic } : {}),
+              ...(ingredients?.length ? { ingredients, kind: kind ?? "multi" } : {}),
+            },
+          ],
     );
 
   const readPhoto = async (photo: PhotoEntry) => {
@@ -83,9 +99,25 @@ export function InteractionCheckPage({ initialDrugs, onRequireLogin, onOpenGraph
       const prepared = await prepareImage(photo.file);
       stage = "upload";
       const res = await drugInteractionAPI.extractDrugNamesFromImage(prepared);
-      const product = res.product_name?.trim() || undefined;
-      setPhotos((prev) => prev.map((p) => (p.id === photo.id ? { ...p, status: "done", names: res.result, product } : p)));
-      if (res.result.length > 1) {
+      const isPrescription = res.kind === "prescription" || (!!res.drugs?.length && !res.product_name);
+      const product = isPrescription ? undefined : res.product_name?.trim() || undefined;
+      setPhotos((prev) =>
+        prev.map((p) =>
+          p.id === photo.id
+            ? { ...p, status: "done", names: res.result, product, kind: isPrescription ? "prescription" : "packaging" }
+            : p,
+        ),
+      );
+      if (isPrescription && res.drugs?.length) {
+        // A prescription photo lists multiple distinct prescribed medications (some may be multi-ingredient combinations).
+        for (const d of res.drugs) {
+          if (d.active_ingredients.length > 1) {
+            addDrug(d.name, photo.file.name, d.active_ingredients, "multi");
+          } else {
+            addDrug(d.name, photo.file.name, undefined, undefined, d.active_ingredients[0]);
+          }
+        }
+      } else if (res.result.length > 1) {
         // One packaging photo is ONE product made of several ingredients.
         addDrug(product ?? photo.file.name.replace(/\.[^.]+$/, ""), photo.file.name, res.result);
       } else {

@@ -38,6 +38,8 @@ export interface DrugEntry {
   name: string;
   /** File name of the photo the name was read from, if any. */
   source?: string;
+  /** Known generic active ingredient for a single-ingredient brand read from a prescription (e.g. Vaslor-40 -> atorvastatin). */
+  generic?: string;
   /** Ingredients of a product: the entry is then ONE product made of these, checked ingredient by ingredient. */
   ingredients?: string[];
   kind?: ProductKind;
@@ -50,6 +52,8 @@ export interface PhotoEntry {
   status: "loading" | "done" | "error";
   /** Vietnamese reason shown when status is "error". */
   error?: string;
+  /** Whether the photo is a single product package or a multi-drug prescription. */
+  kind?: "packaging" | "prescription";
   /** Product name read from the photo, if legible. */
   product?: string;
   names: string[];

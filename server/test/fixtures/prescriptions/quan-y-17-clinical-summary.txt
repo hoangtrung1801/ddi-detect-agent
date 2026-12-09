@@ -1,0 +1,42 @@
+CỤC HẬU CẦN – KỸ THUẬT QK5
+BỆNH VIỆN QUÂN Y 17
+PHIẾU TÓM TẮT KHÁM BỆNH
+
+Phòng khám: Phòng Số 212 (Tim Thận Khớp)
+Họ tên: [REDACTED]          Tuổi: [REDACTED]          Giới: [REDACTED]
+Địa chỉ: [REDACTED]
+Số thẻ BHYT: [REDACTED]
+Nơi công tác:
+Chẩn đoán: Cơn đau thắt ngực, không xác định
+
+I. KẾT QUẢ KHÁM VÀ XÉT NGHIỆM:
+Nhịp tim (lần/phút): 80 | Nhiệt độ (Độ C): 36.8
+- Tiền sử:
+Huyết áp (mmHg): 120/75 | Nhịp thở (lần/phút): 18
+Bản thân: RL lipid máu | Chiều cao (cm): 165 | Cân nặng (kg): 60
+Gia đình:
+- Quá trình bệnh lý và khám bệnh:
+Phòng Số 212 (Tim Thận Khớp):
+- Kết quả xét nghiệm chính:
++ Điện tim thường : Nhịp xoang 80 ck/p
+
+II. KẾT LUẬN
+[I20.9] Cơn đau thắt ngực, không xác định
+
+III. ĐƠN THUỐC
+Chẩn đoán:                                              BS: [REDACTED]
+1  Bisoprolol 5mg [Bisoprolol]                          Viên    15
+   1/2 viên/lần * 1 lần/ngày * 30 ngày [1/2 viên/ngày] [Uống sáng]
+2  Duoridin [Acetylsalicylic acid+ clopidogrel]         Viên    30
+   1 viên/lần * 1 lần/ngày * 30 ngày [1 viên/ngày] [Uống sáng]
+3  Vaslor-40 [Atorvastatin]                             Viên    30
+   1 viên/lần * 1 lần/ngày * 30 ngày [1 viên/ngày] [Uống một lần vào buổi tối]
+
+IV. KẾT QUẢ CẬN LÂM SÀNG
+STT | TÊN XÉT NGHIỆM | ĐƠN VỊ | CHỈ SỐ BT | GHI CHÚ | KẾT QUẢ
+1. Xét nghiệm
+* Sinh hóa máu
+1 | Định lượng Glucose [Máu] | mmol/l | 3.5-5.5 | H | 5.80
+2 | Định lượng Cholesterol toàn phần (máu) | mmol/l | <5.2 | H | 6.10
+3 | Định lượng Triglycerid (máu) [Máu] | mmol/l | <2.3 | H | 5.90
+4 | Định lượng HDL-C (High density lipoprotein cholesterol) [Máu] | mmol/l | >1.0 |  | 1.15

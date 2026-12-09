@@ -71,7 +71,9 @@ export function DrugBar({ drugs, resolved, running, stale, fixId, photos, onView
                 : kind !== "drug"
                   ? `${PRODUCT_TAG[kind].label} · ${d.ingredients?.length ?? 0} thành phần`
                   : d.source
-                    ? "từ ảnh hộp thuốc"
+                    ? photo?.kind === "prescription"
+                      ? "từ ảnh đơn thuốc"
+                      : "từ ảnh hộp thuốc"
                     : null;
           return (
             <li

@@ -29,9 +29,12 @@ describe('Resolver', () => {
     expect(r.dbName).toBeNull();
   });
 
-  it('strips dose text and brackets before matching', async () => {
-    const { resolver } = await makeDomain();
+  it('strips dose text and brackets before matching, and falls back to single bracketed generic for unknown brands', async () => {
+    const { resolver } = await makeDomain({ resolveMin: 0.99 });
     expect(await resolver.resolve('Metformin 500 mg tablets')).toMatchObject({ dbName: 'Metformin', method: 'exact' });
+    expect(await resolver.resolve('Vaslor-test [Warfarin]')).toMatchObject({ dbName: 'Warfarin', method: 'exact', input: 'Vaslor-test [Warfarin]' });
+    // Multi-ingredient "+" combo brackets must not silently collapse into one single drug
+    expect((await resolver.resolve('Duoridin-test [Warfarin+ Ibuprofen]')).dbName).toBeNull();
   });
 
   it('vector match for misspellings, with alternatives', async () => {

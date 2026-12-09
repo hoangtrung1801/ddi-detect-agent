@@ -66,6 +66,13 @@ export function ingredientVariants(raw: string): string[] {
   return out.filter((v) => v && !seen.has(v.toLowerCase()) && seen.add(v.toLowerCase()));
 }
 
+/** Extract a single active ingredient from "[Generic]" notation (e.g. "Vaslor-40 [Atorvastatin]" -> "atorvastatin"); skip "+" combos. */
+function bracketedSingleGeneric(s: string): string | undefined {
+  const inner = /\[([^\]]+)\]/.exec(s)?.[1];
+  if (!inner || inner.includes('+')) return undefined;
+  return cleanName(inner) || undefined;
+}
+
 export class Resolver {
   readonly #db: DrugDb;
   readonly #vectors: VectorIndex | null;
@@ -104,7 +111,8 @@ export class Resolver {
       method,
       alternatives: [],
     });
-    const candidates = [input, guess, cleanName(input), guess ? cleanName(guess) : undefined].filter(
+    const bracketGuess = !guess ? bracketedSingleGeneric(input) : undefined;
+    const candidates = [input, guess, cleanName(input), guess ? cleanName(guess) : undefined, bracketGuess].filter(
       (x): x is string => !!x && x.length > 0,
     );
     for (const c of candidates) {

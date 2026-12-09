@@ -278,6 +278,64 @@ describe('v1 drug-name-extract', () => {
     expect(res.status).toBe(500);
     expect((await res.json()).detail).toMatch(/^Error processing image:/);
   });
+
+  it('extracts prescription medications and resolves handwritten "thay" substitutions (Case 1)', async () => {
+    const env = await makeHttpEnv();
+    env.setResponses([
+      call('submit_prescription', {
+        reasoning_steps: [
+          'Printed table lists Omeprazole 20mg and Phosphalugel.',
+          'Handwritten note reads "Lansoprazole 30mg x 7 viên (thay Omeprazole)", replacing Omeprazole.',
+        ],
+        drugs: [
+          { name: 'Omeprazole 20mg', active_ingredients: ['omeprazole'], strength: '20mg' },
+          { name: 'Phosphalugel', active_ingredients: [] },
+          { name: 'Lansoprazole 30mg', active_ingredients: ['lansoprazole'], strength: '30mg', replaces: 'Omeprazole' },
+        ],
+      }),
+    ]);
+    const res = await env.json('/drug-name-extract', 'POST', { image_url: `data:image/png;base64,${png.toString('base64')}` });
+    expect(res.status).toBe(200);
+    const b = await res.json();
+    shape(C.ExtractShape, b);
+    expect(b.kind).toBe('prescription');
+    expect(b.product_name).toBeNull();
+    expect(b.result).toEqual(['Lansoprazole 30mg', 'Phosphalugel']);
+    expect(b.drugs).toEqual([
+      { name: 'Lansoprazole 30mg', active_ingredients: ['lansoprazole'], strength: '30mg', replaces: 'Omeprazole' },
+      { name: 'Phosphalugel', active_ingredients: [] },
+    ]);
+  });
+
+  it('extracts III. ĐƠN THUỐC with bracketed generics and "+" combinations from clinical summaries (Case 2)', async () => {
+    const env = await makeHttpEnv();
+    env.setResponses([
+      call('submit_prescription', {
+        reasoning_steps: [
+          'Clinical summary "Phiếu tóm tắt khám bệnh": extract only III. ĐƠN THUỐC and ignore section IV lab rows.',
+        ],
+        drugs: [
+          { name: 'Bisoprolol 5mg [Bisoprolol]', active_ingredients: ['Bisoprolol'], strength: '5mg' },
+          { name: 'Duoridin [Acetylsalicylic acid+ clopidogrel]', active_ingredients: ['Acetylsalicylic acid + clopidogrel'] },
+          { name: 'Vaslor-40 [Atorvastatin]', active_ingredients: ['Atorvastatin'] },
+        ],
+      }),
+    ]);
+    const fd = new FormData();
+    fd.append('file', new File([png], 'summary.png', { type: 'image/png' }));
+    const res = await env.request('/drug-name-extract/upload', { method: 'POST', body: fd });
+    expect(res.status).toBe(200);
+    const b = await res.json();
+    shape(C.ExtractShape, b);
+    expect(b.kind).toBe('prescription');
+    expect(b.product_name).toBeNull();
+    expect(b.result).toEqual(['Bisoprolol 5mg', 'Duoridin', 'Vaslor-40']);
+    expect(b.drugs).toEqual([
+      { name: 'Bisoprolol 5mg', active_ingredients: ['bisoprolol'], strength: '5mg' },
+      { name: 'Duoridin', active_ingredients: ['acetylsalicylic acid', 'clopidogrel'] },
+      { name: 'Vaslor-40', active_ingredients: ['atorvastatin'] },
+    ]);
+  });
 });
 
 describe('v1 /medicine-cabinet', () => {

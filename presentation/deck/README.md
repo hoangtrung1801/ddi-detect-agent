@@ -1,0 +1,22 @@
+# MEDLENS · 5-minute deck (U-Invent 9)
+
+9 slides, 1920×1080, Vietnamese. Script with timings: `../slide-script.md`.
+
+## Present
+
+Slides use ES modules (three.js), so serve over HTTP rather than opening the file directly:
+
+```bash
+cd presentation && python3 -m http.server 8765
+```
+
+Then open http://localhost:8765/deck/ and press the start button (or click a slide in the grid). Arrow keys / space move between slides, `1`–`9` jump to a slide, Esc returns to the grid.
+
+`MEDLENS-deck.pdf` is a static backup of the same 9 slides.
+
+## Structure
+
+- `index.html`: deck shell (manifest of the 9 slides)
+- `slides/01-cover.html` … `09-closing.html`: one page per slide
+- `vendor/`: deck.css (tokens + components), glass.js (three.js scenes), fonts, three.js
+- `assets/`: report figures (fig2–fig11), QR code for ddi-detect-agent.pages.dev

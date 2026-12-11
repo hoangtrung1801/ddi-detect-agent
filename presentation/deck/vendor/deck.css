@@ -1,0 +1,59 @@
+@import url(fonts.css);
+/* MEDLENS deck: tokens shared by every slide.
+   Light slides = frosted frame + royal-blue cards (direction 1).
+   Dark slides  = night-navy field + glass data objects (direction 2).
+   Coral is reserved for "Major" risk and for misunderstanding: never decoration. */
+:root {
+  --navy-900: #061431; --navy-800: #0a1f4a; --navy-700: #11306a;
+  --royal-600: #1d4a96; --royal-500: #2a5fb5; --royal-400: #3a76d8; --ice-300: #8fb6ff; --ice-100: #e4eeff;
+  --ink: #12336c; --ink-soft: #3c5a8e;
+  --coral: #ff7a6b; --coral-ink: #c0392b;
+  --frost: linear-gradient(155deg, #dfe9f6 0%, #f1f5fb 48%, #d6e2f2 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { position: relative; font-family: "Montserrat", sans-serif; -webkit-font-smoothing: antialiased; }
+canvas.gl { position: absolute; display: block; pointer-events: none; }
+
+body.light { color: var(--ink); background:
+  radial-gradient(900px 640px at 88% 8%, rgba(255,255,255,.95), transparent 62%),
+  radial-gradient(800px 700px at 6% 96%, rgba(255,255,255,.7), transparent 60%), var(--frost); }
+body.dark { color: #fff; background:
+  radial-gradient(1100px 760px at 72% 46%, rgba(26, 72, 160, .55), transparent 72%),
+  linear-gradient(180deg, #071737 0%, var(--navy-800) 60%, var(--navy-900) 100%); }
+
+/* headings */
+.h1 { position: absolute; left: 140px; top: 96px; font-size: 58px; font-weight: 700; line-height: 1.12; letter-spacing: -.015em; }
+.light .h1 { color: var(--ink); }
+.h1 .hl { color: var(--royal-400); }
+.dark .h1 .hl { color: var(--ice-300); }
+
+/* royal-blue card (direction 1) */
+.card { position: absolute; border-radius: 26px; color: #fff;
+  background: linear-gradient(140deg, #2d62b8 0%, #1b468f 100%);
+  box-shadow: 0 24px 50px rgba(18, 51, 108, .22), inset 0 1px 0 rgba(255,255,255,.22); }
+/* dark glass panel (direction 2) */
+.glass { position: absolute; border-radius: 24px; background: rgba(255,255,255,.055);
+  border: 1px solid rgba(160, 190, 255, .2); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+
+/* bottom "result" strip (direction 1) */
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; display: flex; align-items: center; gap: 14px; padding: 0 140px;
+  background: linear-gradient(90deg, #173f82, #275aaa); color: var(--ice-100); font-size: 26px; font-weight: 500; }
+.band b { color: #fff; font-weight: 700; flex: none; }
+.dark .band { background: rgba(255,255,255,.06); border-top: 1px solid rgba(160,190,255,.2); }
+
+/* small status chip */
+.chip { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chip.live { background: rgba(120, 220, 170, .16); color: #bff2d8; } .chip.live i { background: #5fd3a0; }
+.chip.plan { background: rgba(255, 255, 255, .12); color: #dce7ff; border: 1px dashed rgba(220, 231, 255, .55); } .chip.plan i { background: transparent; border: 2px solid #dce7ff; }
+.light .chip.plan { background: #fff; color: var(--ink-soft); border-color: #9db4d8; } .light .chip.plan i { border-color: var(--ink-soft); }
+
+/* framed screenshot */
+.shot { position: absolute; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 30px 70px rgba(13, 43, 94, .22), 0 0 0 1px rgba(13, 43, 94, .08); }
+.shot img { display: block; width: 100%; }
+.note { font-size: 18px; color: var(--ink-soft); }
+.dark .note { color: #9fb6e2; }
+.brandmark { position: absolute; display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; letter-spacing: .1em; }
+.brandmark svg { width: 30px; height: 30px; }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Khảo sát chuyên môn</title>
+<link rel="stylesheet" href="../vendor/deck.css">
+<style>
+  .h1 { width: 1640px; }
+  .units { left: 96px; top: 300px; width: 1100px; height: 560px; border-radius: 36px; background: rgba(255,255,255,.55);
+    box-shadow: 0 30px 60px rgba(18,51,108,.1), inset 0 1px 0 #fff; }
+  canvas.gl { left: 96px; top: 330px; width: 1100px; height: 440px; }
+  .ulab { position: absolute; left: 150px; top: 330px; font-size: 22px; font-weight: 600; color: var(--ink-soft); }
+  .ukey { position: absolute; left: 150px; top: 772px; display: flex; gap: 34px; font-size: 24px; font-weight: 600; color: var(--ink); }
+  .ukey span::before { content: ""; display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 10px; vertical-align: -1px; background: var(--c); }
+  .src { position: absolute; left: 150px; top: 820px; font-size: 18px; color: var(--ink-soft); }
+  .num { left: 1230px; top: 300px; width: 594px; height: 560px; padding: 48px 50px; }
+  .num b { display: block; font-size: 128px; font-weight: 800; letter-spacing: -.04em; line-height: .95; }
+  .num .of { margin-top: 12px; font-size: 30px; font-weight: 700; }
+  .num p { margin-top: 30px; font-size: 24px; line-height: 1.45; color: #d6e3fb; }
+  .num .caveat { position: absolute; left: 50px; bottom: 44px; font-size: 18px; font-weight: 700; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; }
+</style>
+</head>
+<body class="light">
+  <h1 class="h1">38 trên 39 nhận xét từ chuyên môn<br><span class="hl">đánh giá Đạt hoặc Tốt</span></h1>
+  <div class="card units" style="background: rgba(255,255,255,.55)"></div>
+  <div class="ulab">Mỗi viên là một lượt nhận xét (n = 39)</div>
+  <canvas class="gl" id="gl"></canvas>
+  <div class="ukey"><span style="--c: #3a76d8">Đạt · 38</span><span style="--c: var(--coral)">Không đạt · 1</span></div>
+  <div class="src">Nguồn: đánh giá từ người khai báo chuyên môn y tế, 05–07/12/2026</div>
+
+  <div class="card num">
+    <b>97,44%</b>
+    <div class="of">Đạt (38/39 lượt nhận xét)</div>
+    <p>Nhóm giữ lại nhận xét Không đạt duy nhất để rà soát và làm rõ nguyên nhân.</p>
+    <div class="caveat">Đánh giá tổng thể, không phải độ chính xác</div>
+  </div>
+<script type="module">
+  import { renderUnits } from "../vendor/glass.js";
+  await document.fonts.ready;
+  renderUnits(document.getElementById("gl"), { n: 39, bad: 1, cols: 13, gap: 1.12, z: 22 });
+  window.__ready = true;
+</script>
+</body>
+</html>

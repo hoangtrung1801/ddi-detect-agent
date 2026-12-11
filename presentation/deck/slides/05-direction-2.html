@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Chiều 2: bốn dạng hiểu sai</title>
+<link rel="stylesheet" href="../vendor/deck.css">
+<style>
+  .h1 { width: 1100px; font-size: 54px; }
+  .grid { position: absolute; left: 140px; top: 330px; width: 1060px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid .card { position: relative; height: 282px; padding: 30px 34px; }
+  .grid .card.hot { background: linear-gradient(140deg, #2d62b8 0%, #1b468f 100%); outline: 3px solid var(--coral); outline-offset: -3px; }
+  .grid q { display: block; font-size: 27px; font-weight: 700; line-height: 1.25; quotes: "“" "”"; margin-bottom: 14px; width: 86%; }
+  .grid p { font-size: 22px; line-height: 1.4; color: #d6e3fb; width: 84%; }
+  .grid p::before { content: "→ "; color: var(--ice-300); }
+  .grid .n { position: absolute; right: 30px; bottom: 18px; font-size: 60px; font-weight: 400; }
+  .grid .hot .n { color: var(--coral); }
+  .story { position: absolute; left: 140px; top: 262px; font-size: 22px; color: var(--ink-soft); }
+  .story b { color: var(--coral-ink); }
+  .shot { width: 640px; }
+  .shot.a { left: 1240px; top: 140px; }
+  .shot.b { left: 1240px; top: 590px; }
+  .shot img { width: 100%; }
+  .lab { position: absolute; left: 1240px; width: 640px; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .lab span { color: var(--coral-ink); }
+  .planwrap { position: absolute; left: 140px; bottom: 44px; }
+</style>
+</head>
+<body class="light">
+  <h1 class="h1">Cùng một cảnh báo, hai cách hiểu sai<br><span class="hl">nhận hai lời giải thích khác nhau</span></h1>
+  <p class="story">Trong câu chuyện của Lan: "bố vẫn khỏe" là <b>E2</b>, "bỏ thuốc ngay" là <b>E3</b>.</p>
+  <div class="grid">
+    <div class="card"><q>Nhãn ‘Nghiêm trọng’ là cấm dùng tuyệt đối.</q><p>Phân biệt mức nghiêm trọng với khuyến cáo xử trí cụ thể</p><div class="n">E1</div></div>
+    <div class="card hot"><q>Chưa có triệu chứng là chưa có nguy cơ.</q><p>Nguy cơ có thể tồn tại trước khi có biểu hiện</p><div class="n">E2</div></div>
+    <div class="card hot"><q>Thấy cảnh báo thì phải tự ngừng thuốc.</q><p>Trao đổi với bác sĩ, dược sĩ trước khi thay đổi điều trị</p><div class="n">E3</div></div>
+    <div class="card"><q>Không có bản ghi là phối hợp an toàn.</q><p>Giới hạn của dữ liệu và của khâu nhận diện</p><div class="n">E4</div></div>
+  </div>
+
+  <div class="lab" style="top: 100px">Chọn A → <span>E2</span>: giải thích về nguy cơ chưa có triệu chứng</div>
+  <div class="shot a"><img src="../assets/fig9-e2.jpg" alt="Giao diện dự kiến: lựa chọn A được phân loại E2"></div>
+  <div class="lab" style="top: 550px">Chọn B → <span>E3</span>: giải thích về việc tự ngừng thuốc</div>
+  <div class="shot b"><img src="../assets/fig10-e3.jpg" alt="Giao diện dự kiến: lựa chọn B được phân loại E3"></div>
+  <div class="planwrap"><span class="chip plan"><i></i>Giao diện dự kiến · nội dung chờ chuyên gia dược rà soát</span></div>
+<script>window.__ready = true;</script>
+</body>
+</html>

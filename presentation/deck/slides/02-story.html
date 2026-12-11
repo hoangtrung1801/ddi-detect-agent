@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Câu chuyện</title>
+<link rel="stylesheet" href="../vendor/deck.css">
+<style>
+  .h1 { width: 1300px; }
+  .tag { position: absolute; right: 140px; top: 112px; }
+  /* the thread the three beats hang on */
+  .thread { position: absolute; left: 230px; right: 230px; top: 352px; height: 2px;
+    background: linear-gradient(90deg, rgba(143,182,255,.15), rgba(143,182,255,.8) 30%, rgba(255,122,107,.9) 70%, rgba(255,122,107,.2)); }
+  .dot { position: absolute; top: 340px; width: 26px; height: 26px; border-radius: 50%; transform: translateX(-50%);
+    background: radial-gradient(circle at 35% 30%, #fff, #8fb6ff 45%, #2a5fb5); box-shadow: 0 0 0 6px rgba(143,182,255,.15); }
+  .dot.hot { background: radial-gradient(circle at 35% 30%, #fff, #ff9a8c 45%, #d94a3b); box-shadow: 0 0 0 6px rgba(255,122,107,.18); }
+  .beat { top: 400px; width: 500px; height: 470px; padding: 36px 38px; }
+  .beat .k { font-size: 18px; font-weight: 700; letter-spacing: .06em; color: var(--ice-300); margin-bottom: 14px; }
+  .beat h3 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 18px; }
+  .beat p { font-size: 24px; line-height: 1.45; color: #d3e0fa; }
+  .rx { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+  .rx div { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-radius: 14px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(160,190,255,.22); font-size: 24px; font-weight: 600; }
+  .rx div span { font-size: 18px; font-weight: 500; color: #9fb6e2; }
+  .warn { margin-top: 26px; padding: 22px 24px; border-radius: 16px; background: rgba(255,122,107,.14); border: 1px solid rgba(255,122,107,.55); }
+  .warn b { display: inline-block; font-size: 18px; font-weight: 700; color: #1a0f0d; background: var(--coral); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .warn p { color: #ffe1dc; font-size: 24px; font-weight: 600; }
+  .say { margin-top: 18px; padding: 18px 22px; border-radius: 18px 18px 18px 4px; background: rgba(255,255,255,.1); }
+  .say q { display: block; font-size: 26px; font-weight: 600; color: #fff; quotes: "“" "”"; }
+  .say span { display: block; margin-top: 8px; font-size: 18px; font-weight: 700; color: #ffb1a6; }
+  .band b { color: #fff; }
+  .foot { position: absolute; right: 140px; bottom: 132px; }
+</style>
+</head>
+<body class="dark">
+  <h1 class="h1">Bố của Lan đang dùng hai thuốc<br><span class="hl">từ hai phòng khám khác nhau</span></h1>
+  <div class="thread"></div>
+  <div class="dot" style="left: 390px"></div><div class="dot" style="left: 960px"></div><div class="dot hot" style="left: 1530px"></div>
+
+  <div class="glass beat" style="left: 140px">
+    <div class="k">1 · HAI ĐƠN, HAI THỜI ĐIỂM</div>
+    <h3>68 tuổi, điều trị tim mạch và huyết áp</h3>
+    <div class="rx">
+      <div>Spironolactone <span>bác sĩ tim mạch</span></div>
+      <div>Lisinopril <span>phòng khám khác</span></div>
+    </div>
+    <p style="margin-top: 22px">Lan cầm hai vỏ hộp và muốn tự kiểm tra cho bố.</p>
+  </div>
+
+  <div class="glass beat" style="left: 710px">
+    <div class="k">2 · MỘT CẢNH BÁO ĐÚNG</div>
+    <h3>Lan tra cứu và thấy:</h3>
+    <div class="warn"><b>Nghiêm trọng</b><p>Phối hợp có thể làm tăng kali máu</p></div>
+    <p style="margin-top: 22px">Thông tin chính xác, nhưng điều đó có nghĩa là Lan nên làm gì?</p>
+  </div>
+
+  <div class="glass beat" style="left: 1280px">
+    <div class="k" style="color: #ffb1a6">3 · HAI CÁCH HIỂU SAI</div>
+    <div class="say"><q>Bố vẫn khỏe mà, chắc không sao.</q><span>Chủ quan: chưa có triệu chứng ≠ không có nguy cơ</span></div>
+    <div class="say"><q>Phải bỏ ngay một thuốc!</q><span>Hoảng sợ: tự ý ngừng thuốc đã kê</span></div>
+    <p style="margin-top: 26px">Cả hai đều có thể gây hại, dù cảnh báo hoàn toàn đúng.</p>
+  </div>
+
+  <div class="note foot">Tình huống giả định để mô tả nhu cầu</div>
+  <div class="band"><b>Khoảng trống:</b> không phải thiếu thông tin, mà là hiểu sai thông tin</div>
+<script>window.__ready = true;</script>
+</body>
+</html>

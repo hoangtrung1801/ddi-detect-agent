@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Kết</title>
+<link rel="stylesheet" href="../vendor/deck.css">
+<style>
+  .hero {
+    position: absolute; left: 96px; top: 84px; width: 1728px; height: 800px; border-radius: 44px; overflow: hidden;
+    background: radial-gradient(1100px 760px at 30% 40%, #2c66c0 0%, #1a4592 42%, #0f2c66 100%);
+    box-shadow: 0 40px 80px rgba(17, 49, 105, .3), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  canvas.gl { left: 1010px; top: 40px; width: 880px; height: 880px; z-index: 2; }
+  .brandmark { left: 160px; top: 140px; color: #fff; z-index: 3; }
+  .t { position: absolute; left: 150px; top: 300px; z-index: 3; color: #fff; font-weight: 800; font-size: 120px; line-height: 1.02; letter-spacing: -.025em; }
+  .t span { color: var(--ice-300); }
+  .sub { position: absolute; left: 160px; top: 560px; width: 900px; font-size: 26px; line-height: 1.45; color: #dce8ff; z-index: 3; }
+  .qr { position: absolute; left: 160px; top: 690px; display: flex; align-items: center; gap: 24px; z-index: 3; }
+  .qr img { width: 150px; height: 150px; padding: 12px; border-radius: 18px; background: #fff; }
+  .qr div { color: #fff; font-size: 26px; font-weight: 700; }
+  .qr div span { display: block; margin-top: 6px; font-size: 20px; font-weight: 500; color: #c8d8f8; }
+  .thanks { position: absolute; left: 160px; right: 160px; bottom: 58px; display: flex; justify-content: space-between; font-size: 24px; font-weight: 700; color: var(--ink); }
+  .thanks span:last-child { font-weight: 500; color: var(--ink-soft); }
+</style>
+</head>
+<body class="light">
+  <div class="hero"></div>
+  <canvas class="gl" id="gl"></canvas>
+  <div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>MEDLENS</div>
+  <div class="t">Cảnh báo đúng.<br><span>Hiểu đúng.</span></div>
+  <p class="sub">MEDLENS không thay thế bác sĩ hay dược sĩ. Nhóm muốn mỗi cảnh báo thuốc được tiếp nhận một cách có trách nhiệm và dễ hiểu hơn.</p>
+  <div class="qr"><img src="../assets/qr.svg" alt="Mã QR tới ddi-detect-agent.pages.dev"><div>Dùng thử MEDLENS<span>ddi-detect-agent.pages.dev</span></div></div>
+  <div class="thanks"><span>Cảm ơn hội đồng · Hỏi đáp</span><span>U-Invent 9 · VNUK Innovation Challenge 2026–2027</span></div>
+<script type="module">
+  import { renderCapsule } from "../vendor/glass.js";
+  await document.fonts.ready;
+  renderCapsule(document.getElementById("gl"), { tilt: -0.5, z: 10.5, spin: 0.9, seed: 12, nodes: 30 });
+  window.__ready = true;
+</script>
+</body>
+</html>

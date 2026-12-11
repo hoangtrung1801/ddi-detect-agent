@@ -20,3 +20,14 @@ Then open http://localhost:8765/deck/ and press the start button (or click a sli
 - `slides/01-cover.html` … `10-closing.html`: main slides; `11-backup-compare.html`, `12-backup-architecture.html`: backup for Q&A
 - `vendor/`: deck.css (tokens + components), glass.js (three.js scenes), fonts, three.js
 - `assets/`: report figures (fig2–fig11) and their readable crops (`*-crop.jpg`), QR code for ddi-detect-agent.pages.dev
+
+## Slide độc lập (một file mỗi slide)
+
+`slides-standalone/*.html`: mỗi slide là **một file duy nhất**, đã nhúng CSS, font Montserrat, ảnh và three.js (bundle bằng esbuild). Nhấp đúp là mở, không cần máy chủ hay mạng. Kết quả hiển thị trùng từng điểm ảnh với `slides/`.
+
+`slides/` vẫn là bản gốc để sửa. Sửa xong thì dựng lại:
+
+```bash
+npx esbuild --version   # cần esbuild; hoặc: npm i -D esbuild
+python3 tools/inline_slides.py "$(npm bin 2>/dev/null || echo node_modules/.bin)/esbuild"
+```

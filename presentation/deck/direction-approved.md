@@ -14,3 +14,5 @@
 3. Survey slide: 38/39 rated Đạt (97,44%), n = 39, with the "overall evaluation, not accuracy" caveat and the retained Không đạt note.
 
 **Round 3 feedback (user):** new problem story (the presenter's grandmother: many clinics → dizziness → hospital finds a drug interaction); Direction 2 shown as a system function, not a spec; "Bên trong" moved right after the solution; drop "ứng dụng thật" and the survey caveat; replace the "hypothesis + trial" slide with **Limits & roadmap**; add a **Human meaning** slide. Deck is now 10 slides.
+
+**Round 4 feedback (user):** MEDLENS on one line on the cover; grandma illustration + real prescriptions on slide 2; M2 "Trích xuất và chuẩn hóa hoạt chất", M3 "Tra cứu cơ sở dữ liệu"; slide 4 numbers only (add 1.939 hoạt chất); larger, readable system screenshots on slides 5–6; concise explanation on slide 6; survey title names experts/doctors, no source line; slide 8 framed as limitations ("Hạn chế"); slide 9 titled "Ý nghĩa nhân văn" with meaning per group (elderly, patients, family, doctors/pharmacists); two backup slides (vs general AI chatbots, architecture).

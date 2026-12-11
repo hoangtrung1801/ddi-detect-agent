@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Dự phòng: kiến trúc</title>
+<link rel="stylesheet" href="../vendor/deck.css">
+<style>
+  .h1 { width: 1200px; }
+  .tag { position: absolute; right: 140px; top: 112px; font-size: 18px; font-weight: 700; letter-spacing: .08em; color: #c6d6f5;
+    padding: 8px 16px; border-radius: 999px; border: 1px dashed rgba(198,214,245,.6); }
+  .col { position: absolute; top: 280px; }
+  .h { font-size: 18px; font-weight: 700; letter-spacing: .08em; color: var(--ice-300); margin-bottom: 14px; }
+  .box { border-radius: 18px; padding: 18px 22px; background: rgba(255,255,255,.07); border: 1px solid rgba(160,190,255,.28); }
+  .box b { display: block; font-size: 23px; font-weight: 700; color: #fff; line-height: 1.25; }
+  .box span { display: block; margin-top: 6px; font-size: 18px; line-height: 1.38; color: #b9cbee; }
+  .box code { font-family: inherit; font-size: 17px; color: var(--ice-300); }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .api { padding: 22px; border-radius: 26px; background: linear-gradient(150deg, rgba(58,118,216,.38), rgba(20,52,120,.5)); border: 1px solid rgba(143,182,255,.55); }
+  .api .box { background: rgba(9,28,66,.55); padding: 14px 20px; }
+  .api .box b { font-size: 21px; }
+  .api .box span { font-size: 17px; margin-top: 4px; }
+  .api .m { float: right; font-size: 16px; font-weight: 700; color: var(--ice-300); margin-left: 12px; }
+  .api .guard { border-color: rgba(255,122,107,.55); }
+  .api .guard .m { color: var(--coral); }
+  .data .box b { font-size: 21px; }
+  svg.wires { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  .band b { color: #fff; }
+</style>
+</head>
+<body class="dark">
+  <h1 class="h1">Kiến trúc <span class="hl">hệ thống</span></h1>
+  <div class="tag">DỰ PHÒNG · HỎI ĐÁP</div>
+
+  <svg class="wires" viewBox="0 0 1920 1080">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8fb6ff"/></marker></defs>
+    <g stroke="#8fb6ff" stroke-width="3" fill="none" opacity=".85">
+      <path d="M392 420 H446" marker-end="url(#ar)"/>
+      <path d="M392 640 H446" marker-start="url(#ar)"/>
+      <path d="M758 560 H808" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <path d="M1406 560 H1450" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    </g>
+  </svg>
+
+  <div class="col" style="left: 140px; width: 250px">
+    <div class="h">NGƯỜI DÙNG</div>
+    <div class="stack">
+      <div class="box" style="height: 150px"><b>Đầu vào</b><span>Ảnh vỏ hộp, đơn thuốc hoặc tên thuốc</span></div>
+      <div class="box" style="height: 150px; margin-top: 80px"><b>Đầu ra</b><span>Cảnh báo có nguồn, PDF, gửi người thân</span></div>
+    </div>
+  </div>
+
+  <div class="col" style="left: 450px; width: 304px">
+    <div class="h">WEB APP</div>
+    <div class="stack">
+      <div class="box"><b>React + Vite</b><span style="white-space: nowrap; font-size: 16px">ddi-detect-agent.pages.dev</span></div>
+      <div class="box"><b>Kiểm tra thuốc</b><span>Chiều 1: kết luận kèm nguồn</span></div>
+      <div class="box"><b>Kiểm tra cách hiểu</b><span>Chiều 2: tình huống, phản hồi</span></div>
+      <div class="box"><b>Tủ thuốc, đồ thị 3D</b><span>Lưu thuốc, xem mạng tương tác</span></div>
+    </div>
+  </div>
+
+  <div class="col" style="left: 812px; width: 590px">
+    <div class="h">MÁY CHỦ API · HONO (NODE.JS)</div>
+    <div class="api stack">
+      <div class="box"><span class="m">M1</span><b>Trích xuất từ ảnh</b><span>Mô hình ngôn ngữ thị giác đọc tên thuốc</span></div>
+      <div class="box"><span class="m">M2</span><b>Chuẩn hóa hoạt chất</b><span>Bí danh + vector ngữ nghĩa (transformers.js)</span></div>
+      <div class="box"><span class="m">M3–M4</span><b>Tác tử DDI · pi-agent-core</b><span><code>resolve_drugs → check_interactions → submit_report</code></span></div>
+      <div class="box guard"><span class="m">AN TOÀN</span><b>Bộ kiểm soát</b><span>Giữ mức từ dữ liệu · xóa ý không nguồn</span></div>
+      <div class="box"><span class="m">M5–M8</span><b>Chiều 2 · kiểm tra cách hiểu</b><span>Câu hỏi tình huống, phân loại E1–E4, phản hồi</span></div>
+    </div>
+  </div>
+
+  <div class="col data" style="left: 1454px; width: 326px">
+    <div class="h">DỮ LIỆU VÀ NGUỒN</div>
+    <div class="stack">
+      <div class="box"><b>DDInter 2.0 · SQLite</b><span>1.939 hoạt chất · 160.235 cặp</span></div>
+      <div class="box"><b>Nhãn thuốc FDA</b><span>openFDA · DailyMed</span></div>
+      <div class="box"><b>PubMed</b><span>Tài liệu tham khảo</span></div>
+      <div class="box"><b>Tủ thuốc</b><span>Danh sách thuốc đã lưu</span></div>
+    </div>
+  </div>
+
+  <div class="band"><b>Luồng dữ liệu:</b> AI đọc ảnh và viết giải thích; mức nghiêm trọng luôn lấy từ cơ sở dữ liệu</div>
+<script>window.__ready = true;</script>
+</body>
+</html>

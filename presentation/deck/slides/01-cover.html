@@ -15,13 +15,12 @@
     mask-image: radial-gradient(700px 500px at 72% 40%, #000, transparent 75%); }
   .brandmark { left: 160px; top: 140px; color: #fff; z-index: 3; }
   .event { position: absolute; right: 160px; top: 140px; text-align: right; font-size: 18px; font-weight: 600; line-height: 1.4; color: #dce8ff; z-index: 3; }
-  .w1, .w2 { position: absolute; color: #fff; font-weight: 800; font-size: 232px; letter-spacing: -.02em; line-height: .9; z-index: 3; }
-  .w1 { left: 150px; top: 288px; }
-  .w2 { left: 1010px; top: 566px; text-shadow: 0 10px 40px rgba(10,30,80,.35); }
-  .lede { position: absolute; left: 160px; top: 520px; width: 560px; z-index: 3; color: #e4eeff; }
+  .w1 { position: absolute; left: 150px; top: 290px; color: #fff; font-weight: 800; font-size: 196px; letter-spacing: -.02em; line-height: .9; z-index: 3;
+    white-space: nowrap; text-shadow: 0 10px 40px rgba(10,30,80,.35); }
+  .lede { position: absolute; left: 160px; top: 520px; width: 640px; z-index: 3; color: #e4eeff; }
   .lede b { display: block; font-size: 40px; font-weight: 700; line-height: 1.15; color: #fff; margin-bottom: 14px; }
   .lede span { font-size: 24px; font-weight: 500; line-height: 1.45; }
-  canvas.gl { left: 640px; top: 20px; width: 1000px; height: 1000px; z-index: 2; }
+  canvas.gl { left: 920px; top: 60px; width: 900px; height: 900px; z-index: 2; }
   .foot { position: absolute; left: 160px; right: 160px; bottom: 58px; display: flex; justify-content: space-between; font-size: 22px; font-weight: 600; color: #1d4486; }
   .foot span:last-child { font-weight: 500; color: var(--ink-soft); }
 </style>
@@ -30,15 +29,14 @@
   <div class="hero"></div>
   <div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>MEDLENS</div>
   <div class="event">U-Invent 9<br>VNUK Innovation Challenge 2026–2027</div>
-  <div class="w1">MED</div>
+  <div class="w1">MEDLENS</div>
   <p class="lede"><b>Hệ thống cảnh báo tương tác thuốc hai chiều</b><span>Cảnh báo có nguồn từ DDInter 2.0, và kiểm tra người dùng đã hiểu đúng cảnh báo chưa</span></p>
   <canvas class="gl" id="gl"></canvas>
-  <div class="w2">LENS</div>
   <div class="foot"><span>[Tên nhóm] · GVHD: [Người hướng dẫn]</span><span>ddi-detect-agent.pages.dev</span></div>
 <script type="module">
   import { renderCapsule } from "../vendor/glass.js";
   await document.fonts.ready;
-  renderCapsule(document.getElementById("gl"), { tilt: -0.68, z: 9.6, spin: 0.4, nodes: 34 });
+  renderCapsule(document.getElementById("gl"), { tilt: -0.68, z: 11.6, spin: 0.4, nodes: 34 });
   window.__ready = true;
 </script>
 </body>

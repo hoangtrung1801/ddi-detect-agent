@@ -27,3 +27,15 @@ Final check: PDF export rasterized and inspected, all 9 pages include the WebGL 
 | 05 Direction 1 | Title wrapped awkwardly once "ứng dụng thật" was removed | Two-line title "Chiều 1 / Cảnh báo có nguồn"; sub, stats and note moved down |
 | 08 Limits & roadmap | New slide; slack under both lists | List gaps 36px |
 | 09 Meaning | Molecule clipped at canvas edge; dark atoms rendered violet; card titles orphaned a word | Wider canvas, z 17, tilt 0.08; capsule-matched glass tint; balanced headings; cards 380px |
+
+## Round 4 (10 + 2 backup)
+
+| Slide | Issue found | Fix |
+|---|---|---|
+| 01 Cover | One-line MEDLENS pushed the capsule into the event text and out of the card | Capsule canvas moved right and scaled down (z 11.6) |
+| 02 Story | First illustration: raised arm read as a wing; drawing sat high leaving a gap; beats unevenly spaced | Elbowed arm with cuff; drawing shifted down 44px; beats re-spaced, thread shortened |
+| 03 Two-way | New M2 label wrapped onto the divider | Row 1 moved up 14–18px |
+| 05 / 06 | Full-page screenshots unreadable at slide size; enlarged fig9/10 exposed the "[TÊN DƯỢC SĨ]" placeholder chip | Cropped to the result / explanation panels (`*-crop.jpg`), shown at ~1060–1090px wide; crops exclude the placeholder row |
+| 06 | Step 3 wrapped | Split into 4 short steps |
+| 11 Compare | MEDLENS column ran past the last row | Column height matched to rows; cells shortened to one line |
+| 12 Architecture | Boxes wrapped and left/right columns had dead space | Columns widened, copy shortened, arrows re-aligned to box centres |

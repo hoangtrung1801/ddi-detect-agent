@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Dự phòng: so sánh</title>
+<link rel="stylesheet" href="../vendor/deck.css">
+<style>
+  .h1 { width: 1400px; }
+  .tag { position: absolute; right: 140px; top: 112px; font-size: 18px; font-weight: 700; letter-spacing: .08em; color: var(--ink-soft);
+    padding: 8px 16px; border-radius: 999px; border: 1px dashed #9db4d8; background: #fff; }
+  .medcol { left: 1180px; top: 290px; width: 600px; height: 604px; }
+  .grid { position: absolute; left: 140px; top: 290px; width: 1640px; display: grid; grid-template-columns: 340px 700px 600px; }
+  .grid > div { padding: 22px 30px; font-size: 23px; line-height: 1.38; display: flex; align-items: center; min-height: 104px; }
+  .grid .hd { min-height: 76px; font-size: 20px; font-weight: 700; letter-spacing: .04em; }
+  .grid .k { font-weight: 700; color: var(--ink); padding-left: 0; border-top: 1px solid #c9d6ec; }
+  .grid .gen { color: var(--ink-soft); border-top: 1px solid #c9d6ec; }
+  .grid .med { color: #fff; font-weight: 600; border-top: 1px solid rgba(220,232,255,.22); }
+  .grid .hd.gen, .grid .hd.k { border-top: 0; color: var(--ink-soft); }
+  .grid .hd.med { border-top: 0; color: #fff; font-size: 26px; letter-spacing: .02em; }
+  .band b { color: #fff; }
+</style>
+</head>
+<body class="light">
+  <h1 class="h1">So sánh với<br><span class="hl">chatbot AI đa dụng</span></h1>
+  <div class="tag">DỰ PHÒNG · HỎI ĐÁP</div>
+  <div class="card medcol"></div>
+  <div class="grid">
+    <div class="hd k">TIÊU CHÍ</div><div class="hd gen">CHATBOT AI ĐA DỤNG (ChatGPT, Gemini…)</div><div class="hd med">MEDLENS</div>
+    <div class="k">Mức nghiêm trọng</div><div class="gen">Mô hình tự suy luận, có thể khác nhau giữa các lần hỏi</div><div class="med">Lấy từ DDInter 2.0, cố định mỗi cặp</div>
+    <div class="k">Nguồn trích dẫn</div><div class="gen">Có thể không có, hoặc khó kiểm chứng</div><div class="med">Mỗi ý có [S1], [S2]…; ý không nguồn bị xóa</div>
+    <div class="k">Khi thiếu dữ liệu</div><div class="gen">Có thể vẫn trả lời chắc chắn</div><div class="med">"Chưa đủ dữ liệu", không kết luận an toàn</div>
+    <div class="k">Ảnh vỏ hộp thuốc</div><div class="gen">Đọc được chữ, không đối chiếu danh mục chuẩn</div><div class="med">Trích xuất và chuẩn hóa về 1.939 hoạt chất</div>
+    <div class="k">Kiểm tra cách hiểu</div><div class="gen">Không có</div><div class="med">Chiều 2: nhận ra hiểu sai E1–E4</div>
+  </div>
+  <div class="band"><b>Điểm khác biệt:</b> MEDLENS cũng dùng mô hình ngôn ngữ, nhưng chỉ để giải thích; dữ liệu quyết định mức nghiêm trọng</div>
+<script>window.__ready = true;</script>
+</body>
+</html>

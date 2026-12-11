@@ -2,42 +2,45 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>MEDLENS · Chiều 2: bốn dạng hiểu sai</title>
+<title>MEDLENS · Chiều 2</title>
 <link rel="stylesheet" href="../vendor/deck.css">
 <style>
-  .h1 { width: 1100px; font-size: 54px; }
-  .grid { position: absolute; left: 140px; top: 330px; width: 1060px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .grid .card { position: relative; height: 282px; padding: 30px 34px; }
-  .grid .card.hot { background: linear-gradient(140deg, #2d62b8 0%, #1b468f 100%); outline: 3px solid var(--coral); outline-offset: -3px; }
-  .grid q { display: block; font-size: 27px; font-weight: 700; line-height: 1.25; quotes: "“" "”"; margin-bottom: 14px; width: 86%; }
-  .grid p { font-size: 22px; line-height: 1.4; color: #d6e3fb; width: 84%; }
-  .grid p::before { content: "→ "; color: var(--ice-300); }
-  .grid .n { position: absolute; right: 30px; bottom: 18px; font-size: 60px; font-weight: 400; }
-  .grid .hot .n { color: var(--coral); }
-  .story { position: absolute; left: 140px; top: 262px; font-size: 22px; color: var(--ink-soft); }
-  .story b { color: var(--coral-ink); }
-  .shot { width: 640px; }
-  .shot.a { left: 1240px; top: 140px; }
-  .shot.b { left: 1240px; top: 590px; }
-  .shot img { width: 100%; }
-  .lab { position: absolute; left: 1240px; width: 640px; font-size: 20px; font-weight: 700; color: var(--ink); }
-  .lab span { color: var(--coral-ink); }
+  .h1 { width: 600px; font-size: 54px; }
+  .steps { position: absolute; left: 140px; top: 270px; width: 580px; display: flex; flex-direction: column; gap: 18px; }
+  .steps div { display: flex; gap: 18px; align-items: center; font-size: 25px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .steps i { flex: none; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 20px; font-weight: 700; color: #fff;
+    background: radial-gradient(circle at 35% 30%, #8fb6ff, #3a76d8 55%, #1b468f); }
+  .types { left: 140px; top: 576px; width: 580px; padding: 28px 30px; }
+  .types h3 { font-size: 18px; font-weight: 700; letter-spacing: .08em; color: var(--ice-300); margin-bottom: 16px; }
+  .types div { display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(220,232,255,.18); font-size: 23px; line-height: 1.3; }
+  .types div:first-of-type { border-top: 0; }
+  .types b { flex: none; width: 46px; font-size: 22px; font-weight: 700; color: var(--ice-300); }
+  .types .hot b { color: var(--coral); }
+  .shot.e2 { left: 770px; top: 96px; width: 1060px; }
+  .shot.e3 { left: 770px; top: 560px; width: 1060px; }
+  .tagE { position: absolute; left: 744px; font-size: 18px; font-weight: 700; color: #fff; background: var(--coral-ink); padding: 6px 14px; border-radius: 999px; z-index: 2; }
 </style>
 </head>
 <body class="light">
-  <h1 class="h1">Cùng một cảnh báo, hai cách hiểu sai<br><span class="hl">nhận hai lời giải thích khác nhau</span></h1>
-  <p class="story">Mỗi câu trả lời được phân loại theo kiểu hiểu sai, rồi nhận đúng lời giải thích cho lỗi đó.</p>
-  <div class="grid">
-    <div class="card"><q>Nhãn ‘Nghiêm trọng’ là cấm dùng tuyệt đối.</q><p>Phân biệt mức nghiêm trọng với khuyến cáo xử trí cụ thể</p><div class="n">E1</div></div>
-    <div class="card hot"><q>Chưa có triệu chứng là chưa có nguy cơ.</q><p>Nguy cơ có thể tồn tại trước khi có biểu hiện</p><div class="n">E2</div></div>
-    <div class="card hot"><q>Thấy cảnh báo thì phải tự ngừng thuốc.</q><p>Trao đổi với bác sĩ, dược sĩ trước khi thay đổi điều trị</p><div class="n">E3</div></div>
-    <div class="card"><q>Không có bản ghi là phối hợp an toàn.</q><p>Giới hạn của dữ liệu và của khâu nhận diện</p><div class="n">E4</div></div>
+  <h1 class="h1">Chiều 2<br><span class="hl">Kiểm tra cách hiểu</span></h1>
+  <div class="steps">
+    <div><i>1</i>Hỏi lại bằng một tình huống</div>
+    <div><i>2</i>Nhận ra người dùng hiểu sai kiểu nào</div>
+    <div><i>3</i>Giải thích đúng chỗ sai</div>
+    <div><i>4</i>Kiểm tra lại bằng tình huống mới</div>
+  </div>
+  <div class="card types">
+    <h3>BỐN KIỂU HIỂU SAI THƯỜNG GẶP</h3>
+    <div><b>E1</b>"Nghiêm trọng" là cấm dùng tuyệt đối</div>
+    <div class="hot"><b>E2</b>Chưa có triệu chứng là chưa sao</div>
+    <div class="hot"><b>E3</b>Có cảnh báo thì tự bỏ thuốc</div>
+    <div><b>E4</b>Không có dữ liệu là an toàn</div>
   </div>
 
-  <div class="lab" style="top: 100px">Chọn A → <span>E2</span>: giải thích về nguy cơ chưa có triệu chứng</div>
-  <div class="shot a"><img src="../assets/fig9-e2.jpg" alt="Lựa chọn A được phân loại E2"></div>
-  <div class="lab" style="top: 550px">Chọn B → <span>E3</span>: giải thích về việc tự ngừng thuốc</div>
-  <div class="shot b"><img src="../assets/fig10-e3.jpg" alt="Lựa chọn B được phân loại E3"></div>
+  <div class="shot e2"><img src="../assets/fig9-crop.jpg" alt="Người dùng chọn A, hệ thống phân loại E2 và giải thích: chưa có triệu chứng không có nghĩa là chưa có nguy cơ"></div>
+  <div class="tagE" style="top: 78px">Chọn A → E2</div>
+  <div class="shot e3"><img src="../assets/fig10-crop.jpg" alt="Người dùng chọn B, hệ thống phân loại E3 và giải thích: thấy cảnh báo không có nghĩa là tự ngừng thuốc"></div>
+  <div class="tagE" style="top: 542px">Chọn B → E3</div>
 <script>window.__ready = true;</script>
 </body>
 </html>

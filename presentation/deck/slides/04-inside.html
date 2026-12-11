@@ -11,18 +11,15 @@
          padding: 4px 12px; border-radius: 999px; background: rgba(9, 28, 66, .78); border: 1px solid rgba(160, 190, 255, .28); }
   .lbl.major { color: #ffd3cd; border-color: rgba(255, 128, 110, .55); }
   .centre { position: absolute; font-size: 20px; font-weight: 700; color: #fff; transform: translate(-50%, 0); }
-  .facts { position: absolute; left: 140px; top: 290px; width: 700px; display: flex; flex-direction: column; gap: 26px; }
+  .facts { position: absolute; left: 140px; top: 330px; width: 700px; display: flex; flex-direction: column; gap: 48px; }
   .facts .big { display: flex; align-items: baseline; gap: 18px; }
-  .facts .big b { font-size: 84px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
-  .facts .big span { font-size: 24px; color: #c6d6f5; line-height: 1.35; }
+  .facts .big b { font-size: 112px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .facts .big span { font-size: 26px; color: #c6d6f5; line-height: 1.35; }
+  .sev { display: flex; flex-direction: column; gap: 18px; }
   .bar { display: flex; height: 22px; border-radius: 11px; overflow: hidden; gap: 3px; }
   .bar i { display: block; height: 100%; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 18px; color: #c6d6f5; margin-top: -10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 20px; color: #c6d6f5; }
   .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; background: var(--c); }
-  .rules { position: absolute; left: 140px; top: 620px; width: 700px; display: flex; flex-direction: column; gap: 16px; }
-  .rules div { display: flex; gap: 16px; align-items: flex-start; font-size: 24px; line-height: 1.38; color: #dbe6fb; }
-  .rules div::before { content: ""; flex: none; width: 12px; height: 12px; margin-top: 12px; border-radius: 50%; background: var(--ice-300); box-shadow: 0 0 0 5px rgba(143,182,255,.16); }
-  .rules b { color: #fff; }
   .cap { position: absolute; right: 120px; bottom: 60px; text-align: right; }
 </style>
 </head>
@@ -32,18 +29,16 @@
   <div id="labels"></div>
 
   <div class="facts">
-    <div class="big"><b>160.235</b><span>cặp tương tác giữa<br>1.939 hoạt chất · DDInter 2.0</span></div>
-    <div class="bar">
-      <i style="flex: 26914; background: var(--coral)"></i><i style="flex: 96675; background: #4c8dff"></i><i style="flex: 6833; background: #bfd6ff"></i><i style="flex: 29813; background: #6b7fa8"></i>
+    <div class="big"><b>1.939</b><span>hoạt chất trong<br>danh mục chuẩn hóa</span></div>
+    <div class="big"><b>160.235</b><span>cặp tương tác<br>từ DDInter 2.0</span></div>
+    <div class="sev">
+      <div class="bar">
+        <i style="flex: 26914; background: var(--coral)"></i><i style="flex: 96675; background: #4c8dff"></i><i style="flex: 6833; background: #bfd6ff"></i><i style="flex: 29813; background: #6b7fa8"></i>
+      </div>
+      <div class="legend">
+        <span style="--c: var(--coral)">Nghiêm trọng 26.914</span><span style="--c: #4c8dff">Trung bình 96.675</span><span style="--c: #bfd6ff">Nhẹ 6.833</span><span style="--c: #6b7fa8">Chưa rõ 29.813</span>
+      </div>
     </div>
-    <div class="legend">
-      <span style="--c: var(--coral)">Nghiêm trọng 26.914</span><span style="--c: #4c8dff">Trung bình 96.675</span><span style="--c: #bfd6ff">Nhẹ 6.833</span><span style="--c: #6b7fa8">Chưa rõ 29.813</span>
-    </div>
-  </div>
-  <div class="rules">
-    <div><p><b>Mức nghiêm trọng do mã nguồn quyết định</b>; AI không được thay đổi</p></div>
-    <div><p><b>Mỗi ý giải thích phải dẫn nguồn</b> [S1], [S2]…; ý không có nguồn bị xóa tự động</p></div>
-    <div><p><b>Không có bản ghi ≠ an toàn</b>; "Chưa rõ" không bị coi là "Nhẹ"</p></div>
   </div>
   <div class="note cap">Mạng tương tác thật của warfarin: 22 trong 864 thuốc có ghi nhận</div>
 <script type="module">

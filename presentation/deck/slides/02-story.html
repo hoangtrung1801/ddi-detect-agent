@@ -5,61 +5,119 @@
 <title>MEDLENS · Câu chuyện của bà</title>
 <link rel="stylesheet" href="../vendor/deck.css">
 <style>
-  .h1 { width: 1300px; }
-  /* the thread the three beats hang on */
-  .thread { position: absolute; left: 230px; right: 230px; top: 352px; height: 2px;
-    background: linear-gradient(90deg, rgba(143,182,255,.15), rgba(143,182,255,.8) 30%, rgba(255,122,107,.9) 70%, rgba(255,122,107,.2)); }
-  .dot { position: absolute; top: 340px; width: 26px; height: 26px; border-radius: 50%; transform: translateX(-50%);
+  .h1 { width: 1640px; }
+  .art { left: 140px; top: 290px; width: 600px; height: 610px; padding: 0; overflow: hidden; }
+  .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .art .tag { position: absolute; left: 24px; bottom: 18px; font-size: 16px; font-weight: 600; color: #9fb6e2; }
+  /* vertical thread the three beats hang on */
+  .thread { position: absolute; left: 806px; top: 330px; width: 2px; height: 382px;
+    background: linear-gradient(rgba(143,182,255,.8), rgba(143,182,255,.6) 55%, rgba(255,122,107,.9)); }
+  .dot { position: absolute; left: 807px; width: 26px; height: 26px; border-radius: 50%; transform: translate(-50%, -50%);
     background: radial-gradient(circle at 35% 30%, #fff, #8fb6ff 45%, #2a5fb5); box-shadow: 0 0 0 6px rgba(143,182,255,.15); }
   .dot.hot { background: radial-gradient(circle at 35% 30%, #fff, #ff9a8c 45%, #d94a3b); box-shadow: 0 0 0 6px rgba(255,122,107,.18); }
-  .beat { top: 400px; width: 500px; height: 470px; padding: 36px 38px; }
+  .beat { left: 850px; width: 930px; padding: 26px 32px; }
   .beat .k { font-size: 18px; font-weight: 700; letter-spacing: .06em; color: var(--ice-300); margin-bottom: 14px; }
-  .beat h3 { text-wrap: balance; font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 18px; }
-  .beat p { font-size: 24px; line-height: 1.45; color: #d3e0fa; }
-  .rx { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
-  .rx div { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-radius: 14px;
-    background: rgba(255,255,255,.08); border: 1px solid rgba(160,190,255,.22); font-size: 24px; font-weight: 600; }
-  .rx div span { font-size: 18px; font-weight: 500; color: #9fb6e2; }
-  .warn { margin-top: 26px; padding: 22px 24px; border-radius: 16px; background: rgba(255,122,107,.14); border: 1px solid rgba(255,122,107,.55); }
-  .warn b { display: inline-block; font-size: 18px; font-weight: 700; color: #1a0f0d; background: var(--coral); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
-  .warn p { color: #ffe1dc; font-size: 24px; font-weight: 600; text-wrap: balance; }
-  .say { margin-top: 18px; padding: 18px 22px; border-radius: 18px 18px 18px 4px; background: rgba(255,255,255,.1); }
-  .say q { display: block; font-size: 26px; font-weight: 600; color: #fff; quotes: "“" "”"; }
-  .say span { display: block; margin-top: 8px; font-size: 18px; font-weight: 700; color: #ffb1a6; }
+  .beat p { font-size: 24px; line-height: 1.42; color: #d3e0fa; text-wrap: balance; }
+  .beat p b { color: #fff; }
+  .rx { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .rx div { padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(160,190,255,.22); }
+  .rx b { display: block; font-size: 23px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .rx span { display: block; margin-top: 4px; font-size: 17px; font-weight: 500; color: #a9bfe8; }
+  .rx div.x { border-color: rgba(255,122,107,.6); }
+  .warn { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .warn .pair { font-size: 28px; font-weight: 700; color: #fff; }
+  .warn .pill { font-size: 17px; font-weight: 700; color: #1a0f0d; background: var(--coral); padding: 5px 14px; border-radius: 999px; }
+  .warn .lvl { font-size: 17px; font-weight: 600; color: #ffd3cd; }
+  .beat.hot { border-color: rgba(255,122,107,.55); background: rgba(255,122,107,.08); }
+  .beat.hot .k { color: #ffb1a6; }
   .band b { color: #fff; }
-  .sym { margin-top: 26px; display: flex; align-items: center; gap: 22px; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(160,190,255,.22); }
-  .sym i { flex: none; width: 64px; height: 64px; border-radius: 50%; background: repeating-radial-gradient(circle at 46% 54%, transparent 0 6px, rgba(255,177,166,.85) 6px 8.5px); }
-  .sym span { font-size: 32px; font-weight: 700; color: #fff; }
 </style>
 </head>
 <body class="dark">
   <h1 class="h1">Bà mình uống thuốc từ nhiều phòng khám,<br><span class="hl">vào viện mới biết là tương tác thuốc</span></h1>
+
+  <div class="glass art">
+    <svg viewBox="0 0 600 610" aria-label="Minh họa: bà chóng mặt bên cạnh ba hộp thuốc">
+      <defs>
+        <radialGradient id="halo" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#5d8fe0" stop-opacity=".42"/><stop offset="1" stop-color="#5d8fe0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cardi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a86e6"/><stop offset="1" stop-color="#2b5fb8"/></linearGradient>
+        <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d8f2"/><stop offset="1" stop-color="#9fb4dc"/></linearGradient>
+      </defs>
+      <rect width="600" height="610" fill="url(#halo)"/>
+      <g transform="translate(0 44)">
+      <!-- dizzy orbit -->
+      <ellipse cx="300" cy="118" rx="132" ry="30" fill="none" stroke="#ff9a8c" stroke-width="3" stroke-dasharray="10 9" opacity=".9"/>
+      <path d="M176 112 l5 -13 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 Z" fill="#ffd3cd"/>
+      <path d="M418 128 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 Z" fill="#ffd3cd"/>
+      <circle cx="338" cy="90" r="7" fill="#ff9a8c"/>
+      <circle cx="246" cy="146" r="5" fill="#ffb1a6"/>
+      <!-- body -->
+      <path d="M176 470 C176 372 232 336 300 336 C368 336 424 372 424 470 Z" fill="url(#cardi)"/>
+      <path d="M270 338 L300 392 L330 338 Z" fill="#e6efff"/>
+      <circle cx="300" cy="414" r="5" fill="#cfe0ff"/><circle cx="300" cy="440" r="5" fill="#cfe0ff"/>
+      <rect x="284" y="300" width="32" height="40" rx="10" fill="#e8b493"/>
+      <!-- bun and head -->
+      <circle cx="300" cy="150" r="34" fill="#d7dce6"/>
+      <circle cx="300" cy="150" r="34" fill="none" stroke="#b9c1d1" stroke-width="3"/>
+      <circle cx="222" cy="246" r="13" fill="#e8b493"/><circle cx="378" cy="246" r="13" fill="#e8b493"/>
+      <circle cx="300" cy="236" r="80" fill="#f3c9a8"/>
+      <path d="M220 238 C214 168 262 150 300 150 C338 150 386 168 380 238 C370 206 344 190 300 188 C256 190 230 206 220 238 Z" fill="#e3e7ef"/>
+      <path d="M244 176 C262 166 282 162 300 162" stroke="#c4cbd9" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- worried brows -->
+      <path d="M254 206 L280 214" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>
+      <path d="M346 206 L320 214" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>
+      <!-- glasses with dizzy eyes -->
+      <circle cx="272" cy="244" r="23" fill="rgba(255,255,255,.28)" stroke="#12336c" stroke-width="4"/>
+      <circle cx="328" cy="244" r="23" fill="rgba(255,255,255,.28)" stroke="#12336c" stroke-width="4"/>
+      <path d="M295 244 h10" stroke="#12336c" stroke-width="4"/>
+      <path d="M272 244 m-8 0 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5 a2.5 2.5 0 1 1 2.5 2.5" fill="none" stroke="#12336c" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M328 244 m-8 0 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5 a2.5 2.5 0 1 1 2.5 2.5" fill="none" stroke="#12336c" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="250" cy="278" rx="13" ry="7" fill="#f2a8a0" opacity=".6"/><ellipse cx="350" cy="278" rx="13" ry="7" fill="#f2a8a0" opacity=".6"/>
+      <path d="M280 290 q10 -7 20 0 q10 7 20 0" fill="none" stroke="#b5554a" stroke-width="4" stroke-linecap="round"/>
+      <!-- hand to forehead -->
+      <path d="M398 404 L446 318 L392 222" fill="none" stroke="#2f66c4" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M372 230 L404 214" stroke="#e6efff" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="372" cy="200" rx="30" ry="21" transform="rotate(-28 372 200)" fill="#f3c9a8"/>
+      <path d="M350 196 q10 -8 22 -10 M352 206 q12 -8 26 -9" stroke="#e0ad8c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- table and three boxes -->
+      <rect x="40" y="466" width="520" height="26" rx="8" fill="url(#table)"/>
+      <g font-family="Montserrat, sans-serif">
+        <rect x="64" y="384" width="152" height="84" rx="10" fill="#f7faff"/><rect x="64" y="384" width="152" height="20" rx="10" fill="#4c8dff"/><rect x="64" y="394" width="152" height="10" fill="#4c8dff"/>
+        <text x="140" y="432" text-anchor="middle" font-size="17" font-weight="700" fill="#12336c">Amlodipine</text>
+        <text x="140" y="454" text-anchor="middle" font-size="15" font-weight="600" fill="#3c5a8e">5 mg</text>
+        <rect x="226" y="398" width="152" height="70" rx="10" fill="#f7faff"/><rect x="226" y="398" width="152" height="18" rx="10" fill="#8fb6ff"/><rect x="226" y="406" width="152" height="10" fill="#8fb6ff"/>
+        <text x="302" y="440" text-anchor="middle" font-size="17" font-weight="700" fill="#12336c">Glucosamine</text>
+        <text x="302" y="460" text-anchor="middle" font-size="15" font-weight="600" fill="#3c5a8e">1500 mg</text>
+        <rect x="388" y="376" width="160" height="92" rx="10" fill="#f7faff"/><rect x="388" y="376" width="160" height="22" rx="10" fill="#ff7a6b"/><rect x="388" y="386" width="160" height="12" fill="#ff7a6b"/>
+        <text x="468" y="428" text-anchor="middle" font-size="16" font-weight="700" fill="#12336c">Clarithromycin</text>
+        <text x="468" y="452" text-anchor="middle" font-size="15" font-weight="600" fill="#3c5a8e">500 mg</text>
+      </g>
+      </g>
+    </svg>
+    <div class="tag">Minh họa</div>
+  </div>
+
   <div class="thread"></div>
-  <div class="dot" style="left: 390px"></div><div class="dot" style="left: 960px"></div><div class="dot hot" style="left: 1530px"></div>
+  <div class="dot" style="top: 330px"></div><div class="dot" style="top: 550px"></div><div class="dot hot" style="top: 712px"></div>
 
-  <div class="glass beat" style="left: 140px">
-    <div class="k">1 · NHIỀU PHÒNG KHÁM, NHIỀU ĐƠN</div>
-    <h3>Mỗi nơi kê thêm thuốc cho bà</h3>
+  <div class="glass beat" style="top: 290px">
+    <div class="k">1 · BA PHÒNG KHÁM, BA ĐƠN THUỐC</div>
     <div class="rx">
-      <div>Đơn thuốc 1 <span>phòng khám A</span></div>
-      <div>Đơn thuốc 2 <span>phòng khám B</span></div>
-      <div>Đơn thuốc 3 <span>phòng khám C</span></div>
+      <div><b>Amlodipine 5 mg</b><span>Tim mạch · huyết áp</span></div>
+      <div><b>Glucosamine 1500 mg</b><span>Cơ xương khớp · đau khớp</span></div>
+      <div class="x"><b>Clarithromycin 500 mg</b><span>Tai mũi họng · kháng sinh</span></div>
     </div>
-    <p style="margin-top: 22px">Không ai nhìn thấy toàn bộ những thuốc bà đang uống cùng lúc.</p>
   </div>
 
-  <div class="glass beat" style="left: 710px">
+  <div class="glass beat" style="top: 492px">
     <div class="k">2 · MỘT NGÀY, BÀ CHÓNG MẶT</div>
-    <h3>Triệu chứng xuất hiện trước khi ai kịp nghi ngờ</h3>
-    <div class="sym"><i></i><span>Chóng mặt</span></div>
-    <p style="margin-top: 22px">Nguyên nhân lại nằm ngay trong những hộp thuốc ở nhà.</p>
+    <p>Không ai nhìn thấy cả ba đơn cùng lúc, nên không ai nghĩ nguyên nhân nằm ngay trong tủ thuốc ở nhà.</p>
   </div>
 
-  <div class="glass beat" style="left: 1280px">
-    <div class="k" style="color: #ffb1a6">3 · ĐẾN BỆNH VIỆN MỚI BIẾT</div>
-    <h3>Bác sĩ xem lại toàn bộ thuốc của bà</h3>
-    <div class="warn"><b>Tương tác thuốc</b><p>Phát hiện khi bà đã có triệu chứng</p></div>
-    <p style="margin-top: 22px">Thông tin này lẽ ra có thể biết sớm hơn, ngay tại nhà.</p>
+  <div class="glass beat hot" style="top: 672px">
+    <div class="k">3 · VÀO VIỆN MỚI BIẾT</div>
+    <div class="warn"><span class="pair">Amlodipine + Clarithromycin</span><span class="pill">Tương tác thuốc</span><span class="lvl">DDInter 2.0: mức Trung bình</span></div>
+    <p style="margin-top: 10px">Kháng sinh làm tăng nồng độ thuốc huyết áp → <b>tụt huyết áp, chóng mặt</b>.</p>
   </div>
 
   <div class="band"><b>Từ đó, hai câu hỏi:</b> thuốc của bà có tương tác không? · và cả nhà có hiểu đúng để làm đúng không?</div>

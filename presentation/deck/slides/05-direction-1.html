@@ -5,38 +5,37 @@
 <title>MEDLENS · Chiều 1</title>
 <link rel="stylesheet" href="../vendor/deck.css">
 <style>
-  .h1 { width: 760px; font-size: 54px; }
-  .sub { position: absolute; left: 140px; top: 250px; width: 720px; font-size: 24px; line-height: 1.45; color: var(--ink-soft); }
-  .stats { left: 140px; top: 350px; width: 720px; height: 456px; padding: 34px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 30px; }
-  .stats div b { display: block; font-size: 64px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
-  .stats div span { display: block; margin-top: 8px; font-size: 22px; line-height: 1.35; color: #d6e3fb; }
-  .stats div.wide { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid rgba(220,232,255,.25); display: flex; gap: 22px; align-items: baseline; }
-  .stats div.wide b { font-size: 56px; white-space: nowrap; }
-  .shot.a { left: 950px; top: 96px; width: 830px; transform: rotate(-1.2deg); }
-  .shot.b { left: 1010px; top: 470px; width: 830px; transform: rotate(1deg); }
-  .shot.b img { margin-top: -40px; }
-  .cap { position: absolute; font-size: 18px; font-weight: 600; color: var(--ink-soft); background: #fff; padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 16px rgba(13,43,94,.12); }
-  .nodata { position: absolute; left: 140px; top: 846px; width: 720px; display: flex; gap: 18px; align-items: flex-start; font-size: 22px; line-height: 1.4; color: var(--ink-soft); }
+  .h1 { width: 560px; font-size: 54px; }
+  .sub { position: absolute; left: 140px; top: 250px; width: 540px; font-size: 22px; line-height: 1.45; color: var(--ink-soft); }
+  .sub b { color: var(--ink); }
+  .stats { left: 140px; top: 352px; width: 540px; padding: 30px 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; }
+  .stats div b { display: block; font-size: 56px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .stats div span { display: block; margin-top: 6px; font-size: 20px; line-height: 1.32; color: #d6e3fb; }
+  .stats div.wide { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid rgba(220,232,255,.25); display: flex; gap: 20px; align-items: baseline; }
+  .stats div.wide b { font-size: 50px; white-space: nowrap; }
+  .nodata { position: absolute; left: 140px; top: 790px; width: 540px; display: flex; gap: 16px; align-items: flex-start; font-size: 20px; line-height: 1.4; color: var(--ink-soft); }
   .nodata b { color: var(--ink); }
-  .nodata i { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--royal-400); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; color: var(--royal-400); font-size: 22px; }
+  .nodata i { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--royal-400); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; color: var(--royal-400); font-size: 20px; }
+  .shot.big { left: 730px; top: 196px; width: 1090px; }
+  .shot.big img { width: 100%; display: block; }
+  .cap { position: absolute; left: 730px; top: 148px; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .cap span { color: var(--ink-soft); font-weight: 500; }
 </style>
 </head>
 <body class="light">
   <h1 class="h1">Chiều 1<br><span class="hl">Cảnh báo có nguồn</span></h1>
-  <p class="sub">Ca kiểm thử T1: ảnh hai nhãn thuốc thật, <b>Sildenafil 25 mg</b> và <b>Nitrostat 0,4 mg</b>.</p>
+  <p class="sub">Ca kiểm thử T1: chụp ảnh hai nhãn thuốc thật, <b>Sildenafil 25 mg</b> và <b>Nitrostat 0,4 mg</b>.</p>
   <div class="card stats">
-    <div><b>2/2</b><span>hoạt chất đọc đúng từ ảnh</span></div>
-    <div><b>1</b><span>cặp mức Nghiêm trọng</span></div>
-    <div><b>3</b><span>tài liệu nguồn: 2 nhãn FDA, 1 chuyên khảo</span></div>
-    <div><b>18</b><span>ý giải thích có dẫn nguồn</span></div>
-    <div class="wide"><b>~11 giây</b><span>từ ảnh vỏ hộp đến cảnh báo có nguồn</span></div>
+    <div><b>2/2</b><span>hoạt chất đọc đúng</span></div>
+    <div><b>1</b><span>cặp Nghiêm trọng</span></div>
+    <div><b>3</b><span>tài liệu nguồn gốc</span></div>
+    <div><b>18</b><span>ý có dẫn nguồn</span></div>
+    <div class="wide"><b>~11 giây</b><span>từ ảnh đến cảnh báo</span></div>
   </div>
-  <div class="nodata"><i>?</i><p><b>Khi không có dữ liệu</b> (paracetamol + vitamin C), hệ thống trả lời "Chưa đủ dữ liệu" và không bao giờ kết luận là an toàn.</p></div>
+  <div class="nodata"><i>?</i><p><b>Khi không có dữ liệu</b> (paracetamol + vitamin C), hệ thống trả lời "Chưa đủ dữ liệu", không bao giờ kết luận là an toàn.</p></div>
 
-  <div class="shot a"><img src="../assets/fig2-input.jpg" alt="Bước nhập thuốc: đọc Sildenafil và Nitroglycerin từ ảnh"></div>
-  <div class="shot b"><img src="../assets/fig4-result.jpg" alt="Kết luận: không nên dùng chung Sildenafil và Nitroglycerin, nguy cơ cao"></div>
-  <div class="cap" style="left: 990px; top: 60px">① Đọc thuốc từ ảnh</div>
-  <div class="cap" style="left: 1060px; top: 438px">② Kết luận có nguồn</div>
+  <div class="cap">Kết quả trên MEDLENS <span>· kết luận, mức độ, gợi ý kèm nguồn [S1]</span></div>
+  <div class="shot big"><img src="../assets/fig4-crop.jpg" alt="Kết luận: không nên dùng chung Sildenafil và Nitroglycerin, nguy cơ cao, kèm gợi ý có dẫn nguồn"></div>
 <script>window.__ready = true;</script>
 </body>
 </html>

@@ -24,8 +24,8 @@
   <h1 class="h1">Không chỉ cảnh báo,<br><span class="hl">mà kiểm tra người dùng đã hiểu đúng chưa</span></h1>
   <div class="card panel"></div>
 
-  <div class="row-h" style="top: 336px"><b>Chiều 1 · Cảnh báo có nguồn</b><em>Thuốc này có tương tác không?</em></div>
-  <canvas class="gl" id="r1" style="top: 384px"></canvas>
+  <div class="row-h" style="top: 322px"><b>Chiều 1 · Cảnh báo có nguồn</b><em>Thuốc này có tương tác không?</em></div>
+  <canvas class="gl" id="r1" style="top: 366px"></canvas>
   <div class="divider"></div>
   <div class="turn">Người dùng đọc cảnh báo ↓</div>
   <div class="row-h" style="top: 618px"><b>Chiều 2 · Kiểm tra cách hiểu</b><em>Người dùng đã hiểu đúng để làm đúng chưa?</em></div>
@@ -38,7 +38,7 @@
   await document.fonts.ready;
   const rows = [
     [document.getElementById("r1"), (c) => renderPipeline(c, { n: 4, gate: -1, z: 14, spread: 25 }),
-      [["M1", "Tiếp nhận ảnh / tên thuốc"], ["M2", "Chuẩn hóa hoạt chất"], ["M3", "Tra DDInter 2.0"], ["M4", "Cảnh báo kèm nguồn"]]],
+      [["M1", "Tiếp nhận ảnh / tên thuốc"], ["M2", "Trích xuất và chuẩn hóa hoạt chất"], ["M3", "Tra cứu cơ sở dữ liệu"], ["M4", "Cảnh báo kèm nguồn"]]],
     [document.getElementById("r2"), (c) => renderPipeline(c, { n: 4, gate: -1, z: 14, spread: 25 }),
       [["M5", "Câu hỏi tình huống"], ["M6", "Phân loại hiểu sai E1–E4"], ["M7", "Phản hồi đã thẩm định"], ["M8", "Đánh giá lại, tình huống mới"]]],
   ];

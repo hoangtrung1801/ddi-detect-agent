@@ -28,6 +28,6 @@ Then open http://localhost:8765/deck/ and press the start button (or click a sli
 `slides/` vẫn là bản gốc để sửa. Sửa xong thì dựng lại:
 
 ```bash
-npx esbuild --version   # cần esbuild; hoặc: npm i -D esbuild
-python3 tools/inline_slides.py "$(npm bin 2>/dev/null || echo node_modules/.bin)/esbuild"
+npm i --no-save esbuild
+python3 tools/inline_slides.py node_modules/.bin/esbuild
 ```

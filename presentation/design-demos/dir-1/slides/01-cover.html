@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Mở đầu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#FBFCFC;color:#0F1A24;font-family:"Be Vietnam Pro",sans-serif}
+section{position:relative;width:1920px;height:1080px;display:grid;grid-template-columns:700px 1fr;column-gap:300px;padding:110px 120px 100px}
+.left{display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:16px;font-weight:700;font-size:30px;letter-spacing:-.01em}
+.brand i{width:52px;height:52px;border-radius:13px;background:#0E5E63;display:flex;align-items:center;justify-content:center}
+h1{font-family:"Noto Serif",serif;font-weight:500;font-size:80px;line-height:1.12;letter-spacing:-.02em;margin-top:150px}
+h1 em{font-style:italic;color:#0E5E63}
+.sub{font-size:30px;line-height:1.5;color:#3E4A56;margin-top:40px;max-width:640px}
+.meta{margin-top:auto;font-size:22px;color:#5B6672;line-height:1.6;border-top:1px solid #CBD2D8;padding-top:24px}
+.meta b{color:#0F1A24;font-weight:600}
+.right{position:relative;align-self:center}
+.shot{width:100%;display:block;border:1px solid #D9DEE3;border-radius:18px;box-shadow:0 30px 60px rgba(15,26,36,.10)}
+.note{position:absolute;font-size:20px;line-height:1.4;color:#0B4C50;font-weight:500;width:230px}
+.note::before{content:"";position:absolute;height:1px;background:#0B4C50}
+.n1{left:-310px;top:70px;text-align:right}.n1::before{right:-56px;top:14px;width:48px}
+.n2{left:-310px;top:540px;text-align:right}.n2::before{right:-56px;top:14px;width:48px}
+</style></head><body>
+<section>
+  <div class="left">
+    <div class="brand"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg></i>MEDLENS</div>
+    <h1>Coumadin và Advil, <em>uống chung</em> được không?</h1>
+    <p class="sub">Phát hiện tương tác thuốc bằng AI: cơ sở dữ liệu quyết định mức độ, AI chỉ diễn giải.</p>
+    <p class="meta"><b>[Tên nhóm]</b> · [Thành viên] · GVHD: [Tên giảng viên]<br>[Học phần / Trường] · 12/2026</p>
+  </div>
+  <div class="right">
+    <img class="shot" src="../../../assets/verdict.png" alt="Màn hình kết quả MEDLENS">
+    <p class="note n1">Kết luận một câu,<br>đọc là hiểu</p>
+    <p class="note n2">Mức độ từng cặp<br>lấy từ DDInter 2.0</p>
+  </div>
+</section>
+</body></html>

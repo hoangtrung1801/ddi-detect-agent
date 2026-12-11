@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Dữ liệu</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#FBFCFC;color:#0F1A24;font-family:"Be Vietnam Pro",sans-serif}
+section{width:1920px;height:1080px;padding:110px 120px 90px;display:flex;flex-direction:column}
+h2{font-family:"Noto Serif",serif;font-weight:500;font-size:64px;line-height:1.18;letter-spacing:-.015em;max-width:1500px}
+h2 em{font-style:italic;color:#B42318}
+.lede{font-size:28px;color:#3E4A56;margin-top:28px;max-width:1300px;line-height:1.5}
+.lede b{color:#0F1A24}
+.rows{margin-top:120px;display:flex;flex-direction:column;gap:58px}
+.row{display:grid;grid-template-columns:260px 1fr 200px;align-items:center;column-gap:36px}
+.lab{font-size:30px;font-weight:700}
+.num{font-size:34px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.track{position:relative;height:28px;display:flex;align-items:center}
+.line{height:var(--w);border-radius:99px;background:var(--c)}
+.dash{height:5px;background:repeating-linear-gradient(90deg,#8A96A3 0 16px,transparent 16px 30px)}
+.foot{display:flex;justify-content:space-between;margin-top:auto;padding-top:22px;border-top:1px solid #CBD2D8;font-size:20px;color:#5B6672}
+</style></head><body>
+<section>
+  <h2>27 nghìn cặp thuốc nghiêm trọng. 30 nghìn cặp <em>chưa rõ</em>, và chúng tôi không đoán.</h2>
+  <p class="lede"><b>160.235 cặp tương tác</b> giữa <b>1.939 hoạt chất</b> từ DDInter 2.0. Độ dài đường là số cặp; độ dày là mức nguy hiểm, giống hệt cách MEDLENS vẽ trong ứng dụng.</p>
+  <div class="rows">
+    <div class="row"><span class="lab" style="color:#9A1C13">Nghiêm trọng</span><div class="track"><div class="line" style="--w:22px;--c:#B42318;width:27.8%"></div></div><span class="num">26.914</span></div>
+    <div class="row"><span class="lab" style="color:#9A5B00">Trung bình</span><div class="track"><div class="line" style="--w:15px;--c:#E8961F;width:100%"></div></div><span class="num">96.675</span></div>
+    <div class="row"><span class="lab" style="color:#3E5BA8">Nhẹ</span><div class="track"><div class="line" style="--w:8px;--c:#5B76C9;width:7.1%"></div></div><span class="num">6.833</span></div>
+    <div class="row"><span class="lab" style="color:#5B6672">Chưa rõ</span><div class="track"><div class="line dash" style="width:30.8%"></div></div><span class="num">29.813</span></div>
+  </div>
+  <div class="foot"><span>“Chưa rõ” không có nghĩa là an toàn: chỉ là chưa có ghi nhận.</span><span>Nguồn: DDInter 2.0, bản xuất 23/10/2026 · CC BY-NC-SA 4.0</span></div>
+</section>
+</body></html>

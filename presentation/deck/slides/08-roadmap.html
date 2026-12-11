@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Giới hạn và lộ trình</title>
+<link rel="stylesheet" href="../vendor/deck.css">
+<style>
+  .h1 { width: 1640px; }
+  .lim, .road { top: 310px; height: 540px; padding: 44px 48px; }
+  .lim { left: 140px; width: 780px; }
+  .road { left: 960px; width: 820px; }
+  .lim h3, .road h3 { font-size: 20px; font-weight: 700; letter-spacing: .08em; color: var(--ice-300); margin-bottom: 30px; }
+  .lim ul { list-style: none; display: flex; flex-direction: column; gap: 36px; }
+  .lim li { position: relative; padding-left: 44px; font-size: 24px; line-height: 1.38; color: #dbe6fb; }
+  .lim li::before { content: ""; position: absolute; left: 0; top: 9px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--ice-300); }
+  .lim li b, .road li strong { color: #fff; font-weight: 700; }
+  .road ol { list-style: none; display: flex; flex-direction: column; gap: 36px; }
+  .road li { position: relative; padding-left: 68px; font-size: 24px; line-height: 1.38; color: #dbe6fb; }
+  .road li b { position: absolute; left: 0; top: -4px; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;
+    background: radial-gradient(circle at 35% 30%, #fff, #8fb6ff 40%, #2a5fb5); color: var(--navy-900); }
+  /* the vertical thread linking the roadmap beads */
+  .road ol { position: relative; }
+  .road ol::before { content: ""; position: absolute; left: 22px; top: 30px; bottom: 30px; width: 2px; background: linear-gradient(rgba(143,182,255,.7), rgba(143,182,255,.15)); }
+  .band b { color: #fff; }
+</style>
+</head>
+<body class="dark">
+  <h1 class="h1">Nói rõ điều MEDLENS không làm,<br><span class="hl">và những bước tiếp theo</span></h1>
+
+  <div class="glass lim">
+    <h3>GIỚI HẠN</h3>
+    <ul>
+      <li><b>Không chẩn đoán, không kê đơn,</b> không thay thế bác sĩ hay dược sĩ.</li>
+      <li><b>Không khuyên tự ngừng hay đổi thuốc;</b> mọi thay đổi cần hỏi nhân viên y tế.</li>
+      <li><b>Chỉ biết những cặp có trong dữ liệu:</b> không có bản ghi nghĩa là "chưa đủ dữ liệu", không phải an toàn.</li>
+      <li><b>Ảnh mờ, đơn viết tay</b> có thể làm đọc sai tên hoạt chất.</li>
+    </ul>
+  </div>
+
+  <div class="glass road">
+    <h3>LỘ TRÌNH</h3>
+    <ol>
+      <li><b>1</b><strong>Rà soát nhận xét Không đạt</strong> từ khảo sát và hoàn thiện nội dung giải thích.</li>
+      <li><b>2</b><strong>Chuyên gia dược thẩm định</strong> toàn bộ tình huống và phản hồi E1–E4.</li>
+      <li><b>3</b><strong>Thử nghiệm với người dùng:</strong> đo tỷ lệ hiểu đúng trên tình huống mới.</li>
+      <li><b>4</b><strong>Cập nhật dữ liệu theo phiên bản,</strong> lưu vết mọi thay đổi để kiểm tra lại được.</li>
+    </ol>
+  </div>
+
+  <div class="band"><b>Nguyên tắc:</b> MEDLENS giúp người dùng hỏi đúng câu hỏi, còn quyết định điều trị thuộc về bác sĩ</div>
+<script>window.__ready = true;</script>
+</body>
+</html>

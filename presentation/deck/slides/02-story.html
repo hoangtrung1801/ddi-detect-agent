@@ -2,11 +2,10 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>MEDLENS · Câu chuyện</title>
+<title>MEDLENS · Câu chuyện của bà</title>
 <link rel="stylesheet" href="../vendor/deck.css">
 <style>
   .h1 { width: 1300px; }
-  .tag { position: absolute; right: 140px; top: 112px; }
   /* the thread the three beats hang on */
   .thread { position: absolute; left: 230px; right: 230px; top: 352px; height: 2px;
     background: linear-gradient(90deg, rgba(143,182,255,.15), rgba(143,182,255,.8) 30%, rgba(255,122,107,.9) 70%, rgba(255,122,107,.2)); }
@@ -15,53 +14,55 @@
   .dot.hot { background: radial-gradient(circle at 35% 30%, #fff, #ff9a8c 45%, #d94a3b); box-shadow: 0 0 0 6px rgba(255,122,107,.18); }
   .beat { top: 400px; width: 500px; height: 470px; padding: 36px 38px; }
   .beat .k { font-size: 18px; font-weight: 700; letter-spacing: .06em; color: var(--ice-300); margin-bottom: 14px; }
-  .beat h3 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 18px; }
+  .beat h3 { text-wrap: balance; font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 18px; }
   .beat p { font-size: 24px; line-height: 1.45; color: #d3e0fa; }
   .rx { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
-  .rx div { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-radius: 14px;
+  .rx div { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-radius: 14px;
     background: rgba(255,255,255,.08); border: 1px solid rgba(160,190,255,.22); font-size: 24px; font-weight: 600; }
   .rx div span { font-size: 18px; font-weight: 500; color: #9fb6e2; }
   .warn { margin-top: 26px; padding: 22px 24px; border-radius: 16px; background: rgba(255,122,107,.14); border: 1px solid rgba(255,122,107,.55); }
   .warn b { display: inline-block; font-size: 18px; font-weight: 700; color: #1a0f0d; background: var(--coral); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
-  .warn p { color: #ffe1dc; font-size: 24px; font-weight: 600; }
+  .warn p { color: #ffe1dc; font-size: 24px; font-weight: 600; text-wrap: balance; }
   .say { margin-top: 18px; padding: 18px 22px; border-radius: 18px 18px 18px 4px; background: rgba(255,255,255,.1); }
   .say q { display: block; font-size: 26px; font-weight: 600; color: #fff; quotes: "“" "”"; }
   .say span { display: block; margin-top: 8px; font-size: 18px; font-weight: 700; color: #ffb1a6; }
   .band b { color: #fff; }
-  .foot { position: absolute; right: 140px; bottom: 132px; }
+  .sym { margin-top: 26px; display: flex; align-items: center; gap: 22px; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(160,190,255,.22); }
+  .sym i { flex: none; width: 64px; height: 64px; border-radius: 50%; background: repeating-radial-gradient(circle at 46% 54%, transparent 0 6px, rgba(255,177,166,.85) 6px 8.5px); }
+  .sym span { font-size: 32px; font-weight: 700; color: #fff; }
 </style>
 </head>
 <body class="dark">
-  <h1 class="h1">Bố của Lan đang dùng hai thuốc<br><span class="hl">từ hai phòng khám khác nhau</span></h1>
+  <h1 class="h1">Bà mình uống thuốc từ nhiều phòng khám,<br><span class="hl">vào viện mới biết là tương tác thuốc</span></h1>
   <div class="thread"></div>
   <div class="dot" style="left: 390px"></div><div class="dot" style="left: 960px"></div><div class="dot hot" style="left: 1530px"></div>
 
   <div class="glass beat" style="left: 140px">
-    <div class="k">1 · HAI ĐƠN, HAI THỜI ĐIỂM</div>
-    <h3>68 tuổi, điều trị tim mạch và huyết áp</h3>
+    <div class="k">1 · NHIỀU PHÒNG KHÁM, NHIỀU ĐƠN</div>
+    <h3>Mỗi nơi kê thêm thuốc cho bà</h3>
     <div class="rx">
-      <div>Spironolactone <span>bác sĩ tim mạch</span></div>
-      <div>Lisinopril <span>phòng khám khác</span></div>
+      <div>Đơn thuốc 1 <span>phòng khám A</span></div>
+      <div>Đơn thuốc 2 <span>phòng khám B</span></div>
+      <div>Đơn thuốc 3 <span>phòng khám C</span></div>
     </div>
-    <p style="margin-top: 22px">Lan cầm hai vỏ hộp và muốn tự kiểm tra cho bố.</p>
+    <p style="margin-top: 22px">Không ai nhìn thấy toàn bộ những thuốc bà đang uống cùng lúc.</p>
   </div>
 
   <div class="glass beat" style="left: 710px">
-    <div class="k">2 · MỘT CẢNH BÁO ĐÚNG</div>
-    <h3>Lan tra cứu và thấy:</h3>
-    <div class="warn"><b>Nghiêm trọng</b><p>Phối hợp có thể làm tăng kali máu</p></div>
-    <p style="margin-top: 22px">Thông tin chính xác, nhưng điều đó có nghĩa là Lan nên làm gì?</p>
+    <div class="k">2 · MỘT NGÀY, BÀ CHÓNG MẶT</div>
+    <h3>Triệu chứng xuất hiện trước khi ai kịp nghi ngờ</h3>
+    <div class="sym"><i></i><span>Chóng mặt</span></div>
+    <p style="margin-top: 22px">Nguyên nhân lại nằm ngay trong những hộp thuốc ở nhà.</p>
   </div>
 
   <div class="glass beat" style="left: 1280px">
-    <div class="k" style="color: #ffb1a6">3 · HAI CÁCH HIỂU SAI</div>
-    <div class="say"><q>Bố vẫn khỏe mà, chắc không sao.</q><span>Chủ quan: chưa có triệu chứng ≠ không có nguy cơ</span></div>
-    <div class="say"><q>Phải bỏ ngay một thuốc!</q><span>Hoảng sợ: tự ý ngừng thuốc đã kê</span></div>
-    <p style="margin-top: 26px">Cả hai đều có thể gây hại, dù cảnh báo hoàn toàn đúng.</p>
+    <div class="k" style="color: #ffb1a6">3 · ĐẾN BỆNH VIỆN MỚI BIẾT</div>
+    <h3>Bác sĩ xem lại toàn bộ thuốc của bà</h3>
+    <div class="warn"><b>Tương tác thuốc</b><p>Phát hiện khi bà đã có triệu chứng</p></div>
+    <p style="margin-top: 22px">Thông tin này lẽ ra có thể biết sớm hơn, ngay tại nhà.</p>
   </div>
 
-  <div class="note foot">Tình huống giả định để mô tả nhu cầu</div>
-  <div class="band"><b>Khoảng trống:</b> không phải thiếu thông tin, mà là hiểu sai thông tin</div>
+  <div class="band"><b>Từ đó, hai câu hỏi:</b> thuốc của bà có tương tác không? · và cả nhà có hiểu đúng để làm đúng không?</div>
 <script>window.__ready = true;</script>
 </body>
 </html>

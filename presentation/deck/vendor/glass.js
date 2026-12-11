@@ -165,7 +165,7 @@ export function renderMolecule(canvas, { seed = 3, atoms = 16, z = 10, tilt = 0.
   pts.forEach((p, i) => {
     const big = i % 5 === 0;
     const m = new THREE.Mesh(new THREE.SphereGeometry(big ? 0.42 : 0.26, 48, 48),
-      big ? glass({ color: 0x5b95ff, attenuationColor: new THREE.Color(0x1f5ad8), attenuationDistance: 0.6, thickness: 0.8 }) : glossy(0xf3f7ff));
+      big ? glass({ color: 0x8cb8ff, attenuationColor: new THREE.Color(0x3d8bff), attenuationDistance: 1.6, thickness: 0.8 }) : glossy(0xf3f7ff));
     m.position.copy(p);
     group.add(m);
     if (big) { const g = glowSprite("rgba(110,170,255,0.7)", 1.2); g.position.copy(p); group.add(g); }

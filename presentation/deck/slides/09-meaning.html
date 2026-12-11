@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Ý nghĩa nhân văn</title>
+<link rel="stylesheet" href="../vendor/deck.css">
+<style>
+  .h1 { width: 1180px; }
+  .sub { position: absolute; left: 140px; top: 262px; width: 1060px; text-wrap: balance; font-size: 26px; line-height: 1.45; color: var(--ink-soft); }
+  .row { position: absolute; left: 140px; top: 400px; width: 1140px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .row .card { position: relative; height: 380px; padding: 34px 32px; }
+  .row .n { font-size: 56px; font-weight: 400; color: var(--ice-300); line-height: 1; margin-bottom: 34px; }
+  .row h3 { text-wrap: balance; font-size: 30px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+  .row p { font-size: 22px; line-height: 1.45; color: #d6e3fb; }
+  canvas.gl { left: 1240px; top: 20px; width: 680px; height: 950px; }
+</style>
+</head>
+<body class="light">
+  <h1 class="h1">Để không người bà nào<br><span class="hl">phải vào viện mới biết</span></h1>
+  <p class="sub">Người cao tuổi thường dùng nhiều thuốc, và người chăm sóc là người đầu tiên muốn kiểm tra.</p>
+  <div class="row">
+    <div class="card"><div class="n">01</div><h3>Phát hiện sớm, ngay tại nhà</h3><p>Kiểm tra những hộp thuốc của ông bà trước khi có triệu chứng, không phải sau khi vào viện.</p></div>
+    <div class="card"><div class="n">02</div><h3>Người nhà hiểu đúng</h3><p>Không hoảng sợ tự ngừng thuốc, cũng không chủ quan vì "chưa thấy gì".</p></div>
+    <div class="card"><div class="n">03</div><h3>Đi khám với câu hỏi đúng</h3><p>Mang danh sách thuốc và cảnh báo có nguồn để hỏi bác sĩ, dược sĩ.</p></div>
+  </div>
+  <canvas class="gl" id="gl"></canvas>
+  <div class="band"><b>Giá trị:</b> thông tin thuốc đến sớm hơn, được hiểu đúng hơn, cho mỗi gia đình</div>
+<script type="module">
+  import { renderMolecule } from "../vendor/glass.js";
+  await document.fonts.ready;
+  renderMolecule(document.getElementById("gl"), { seed: 11, atoms: 18, z: 17, tilt: 0.08 });
+  window.__ready = true;
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
   .h1 { width: 1500px; }
   .panel { left: 96px; top: 300px; width: 1728px; height: 592px; border-radius: 40px; overflow: hidden;
     background: radial-gradient(1200px 700px at 60% 20%, #2c66c0 0%, #1a4592 45%, #0f2c66 100%); }
-  .row-h { position: absolute; left: 150px; display: flex; align-items: center; gap: 18px; color: #fff; }
+  .row-h { position: absolute; left: 150px; display: flex; align-items: baseline; gap: 24px; color: #fff; }
   .row-h b { font-size: 30px; font-weight: 700; }
   .row-h em { font-style: normal; font-size: 22px; color: #c8d8f8; }
   canvas.gl { left: 96px; width: 1728px; height: 150px; }
@@ -24,22 +24,22 @@
   <h1 class="h1">Không chỉ cảnh báo,<br><span class="hl">mà kiểm tra người dùng đã hiểu đúng chưa</span></h1>
   <div class="card panel"></div>
 
-  <div class="row-h" style="top: 336px"><b>Chiều 1 · Cảnh báo có nguồn</b><span class="chip live"><i></i>Đã chạy trên web</span></div>
+  <div class="row-h" style="top: 336px"><b>Chiều 1 · Cảnh báo có nguồn</b><em>Thuốc này có tương tác không?</em></div>
   <canvas class="gl" id="r1" style="top: 384px"></canvas>
   <div class="divider"></div>
   <div class="turn">Người dùng đọc cảnh báo ↓</div>
-  <div class="row-h" style="top: 618px"><b>Chiều 2 · Kiểm tra cách hiểu</b><span class="chip plan"><i></i>Đã đặc tả · giao diện dự kiến</span></div>
+  <div class="row-h" style="top: 618px"><b>Chiều 2 · Kiểm tra cách hiểu</b><em>Người dùng đã hiểu đúng để làm đúng chưa?</em></div>
   <canvas class="gl" id="r2" style="top: 666px"></canvas>
   <div id="labels"></div>
 
   <div class="band"><b>Nguyên tắc an toàn:</b> câu trả lời của người dùng chỉ đổi phần giải thích, không đổi mức nghiêm trọng theo nguồn</div>
 <script type="module">
-  import { renderPipeline, renderPlannedRow } from "../vendor/glass.js";
+  import { renderPipeline } from "../vendor/glass.js";
   await document.fonts.ready;
   const rows = [
     [document.getElementById("r1"), (c) => renderPipeline(c, { n: 4, gate: -1, z: 14, spread: 25 }),
       [["M1", "Tiếp nhận ảnh / tên thuốc"], ["M2", "Chuẩn hóa hoạt chất"], ["M3", "Tra DDInter 2.0"], ["M4", "Cảnh báo kèm nguồn"]]],
-    [document.getElementById("r2"), (c) => renderPlannedRow(c, { n: 4, z: 14, spread: 25 }),
+    [document.getElementById("r2"), (c) => renderPipeline(c, { n: 4, gate: -1, z: 14, spread: 25 }),
       [["M5", "Câu hỏi tình huống"], ["M6", "Phân loại hiểu sai E1–E4"], ["M7", "Phản hồi đã thẩm định"], ["M8", "Đánh giá lại, tình huống mới"]]],
   ];
   const host = document.getElementById("labels");

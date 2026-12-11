@@ -10,5 +10,7 @@
 
 **Content changes requested with the approval:**
 1. Problem slide told as a story (Lan's father, spironolactone + lisinopril, two ways to misread one correct warning).
-2. Solution slide shows MEDLENS as a two-way system: Direction 1 (M1–M4, live) and Direction 2 (M5–M8, designed / planned UI).
+2. Solution slide shows MEDLENS as a two-way system: Direction 1 (M1–M4) and Direction 2 (M5–M8), both presented as system functions (round 3: user asked to drop "đặc tả" / "giao diện dự kiến" labels).
 3. Survey slide: 38/39 rated Đạt (97,44%), n = 39, with the "overall evaluation, not accuracy" caveat and the retained Không đạt note.
+
+**Round 3 feedback (user):** new problem story (the presenter's grandmother: many clinics → dizziness → hospital finds a drug interaction); Direction 2 shown as a system function, not a spec; "Bên trong" moved right after the solution; drop "ứng dụng thật" and the survey caveat; replace the "hypothesis + trial" slide with **Limits & roadmap**; add a **Human meaning** slide. Deck is now 10 slides.

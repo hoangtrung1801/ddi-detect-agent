@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-11T14:42:44.210Z",
+        "reason": "Agent: Montserrat is the geometric sans of the approved 'mix 1 and 2' direction, matching the user's reference deck, and ships the Vietnamese subset the deck needs"
+      }
+    ]
+  }
+}

@@ -133,7 +133,7 @@ Dải giá trị: **thông tin thuốc đến sớm hơn, được hiểu đúng
 
 ## Slide 10 · Kết (4:45–5:00)
 
-**Trên màn hình.** **MEDLENS:** *Cảnh báo đúng. Hiểu đúng.* Đường dẫn ddi-detect-agent.pages.dev, mã QR, dòng "Cảm ơn hội đồng · Hỏi đáp".
+**Trên màn hình.** **MEDLENS:** *Cảnh báo đúng. Hiểu đúng.* Đường dẫn medlens-app.pages.dev, mã QR, dòng "Cảm ơn hội đồng · Hỏi đáp".
 
 **Lời nói**
 > "MEDLENS không thay thế bác sĩ hay dược sĩ. Chúng em muốn mỗi cảnh báo thuốc không chỉ đúng mà còn được hiểu đúng. Xin cảm ơn hội đồng, chúng em sẵn sàng nhận câu hỏi."

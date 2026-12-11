@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "huashu-design": {
+      "commit": "43dc901889c24750a5661fd8defdd98695c57155",
+      "computedHash": "10b942af61d0364189275f18ec9f37448b1002b8fb7dbf49a259efb41b2fd31b",
+      "skillPath": "SKILL.md",
+      "source": "alchaincyf/huashu-design",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

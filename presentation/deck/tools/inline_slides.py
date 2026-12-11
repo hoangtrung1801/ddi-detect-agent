@@ -9,6 +9,11 @@ file has no external references, so it opens straight from disk (file://).
 - <img src="../assets/..."> becomes a data: URI.
 - <script type="module"> importing ../vendor/glass.js is bundled with esbuild
   (three.js included, minified) into one inline module with no imports.
+- A fit-to-frame scaler: the 1920x1080 slide is scaled and centred to fill any
+  window or embed frame (e.g. Canva's HTML import), letterboxed in the slide's
+  own background colour. At exactly 1920x1080 the scale is 1, so nothing moves.
+  It waits for window.__ready because slides 3-4 place labels from
+  getBoundingClientRect, which a transform applied earlier would distort.
 The modular slides in deck/slides/ stay the editable source.
 """
 import base64, re, subprocess, sys, tempfile
@@ -23,6 +28,27 @@ MIME = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg'
 
 def data_uri(path):
     return f'data:{MIME[path.suffix.lower()]};base64,' + base64.b64encode(path.read_bytes()).decode()
+
+
+FIT_CSS = """
+html { width: 100vw; height: 100vh; overflow: hidden; background: #07152f; }
+html:has(body.light) { background: #e9eef7; }
+body { transform-origin: 0 0; }
+"""
+FIT_JS = """<script>
+(function () {
+  function fit() {
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    var x = (innerWidth - 1920 * s) / 2, y = (innerHeight - 1080 * s) / 2;
+    document.body.style.transform = (s === 1 && !x && !y) ? "" : "translate(" + x + "px," + y + "px) scale(" + s + ")";
+  }
+  var t0 = Date.now();
+  (function wait() {
+    if (window.__ready || Date.now() - t0 > 6000) { fit(); addEventListener("resize", fit); }
+    else requestAnimationFrame(wait);
+  })();
+})();
+</script>"""
 
 
 def css_bundle():
@@ -49,7 +75,7 @@ def bundle_module(code):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    style = '<style>\n' + css_bundle() + '\n</style>'
+    style = '<style>\n' + css_bundle() + FIT_CSS + '</style>'
     for page in sorted(SRC.glob('*.html')):
         html = page.read_text()
         html = re.sub(r'<link rel="stylesheet" href="\.\./vendor/deck\.css">', lambda m: style, html)
@@ -58,6 +84,7 @@ def main():
         html = re.sub(r'<script type="module">(.*?)</script>',
                       lambda m: '<script type="module">' + bundle_module(m.group(1)) + '</script>',
                       html, flags=re.S)
+        html = html.replace('</body>', FIT_JS + '\n</body>', 1)
         left = re.findall(r'(?:src|href)="(?!data:|#|https?:)[^"]+"|url\((?!data:|#)[^)]+\)|from\s*"\.', html)
         if left:
             sys.exit(f'{page.name}: external references left: {left[:5]}')

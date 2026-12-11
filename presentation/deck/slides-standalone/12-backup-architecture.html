@@ -79,6 +79,9 @@ body.dark { color: #fff; background:
 .brandmark { position: absolute; display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; letter-spacing: .1em; }
 .brandmark svg { width: 30px; height: 30px; }
 
+html { width: 100vw; height: 100vh; overflow: hidden; background: #07152f; }
+html:has(body.light) { background: #e9eef7; }
+body { transform-origin: 0 0; }
 </style>
 <style>
   .h1 { width: 1200px; }
@@ -158,5 +161,19 @@ body.dark { color: #fff; background:
 
   <div class="band"><b>Luồng dữ liệu:</b> AI đọc ảnh và viết giải thích; mức nghiêm trọng luôn lấy từ cơ sở dữ liệu</div>
 <script>window.__ready = true;</script>
+<script>
+(function () {
+  function fit() {
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    var x = (innerWidth - 1920 * s) / 2, y = (innerHeight - 1080 * s) / 2;
+    document.body.style.transform = (s === 1 && !x && !y) ? "" : "translate(" + x + "px," + y + "px) scale(" + s + ")";
+  }
+  var t0 = Date.now();
+  (function wait() {
+    if (window.__ready || Date.now() - t0 > 6000) { fit(); addEventListener("resize", fit); }
+    else requestAnimationFrame(wait);
+  })();
+})();
+</script>
 </body>
 </html>

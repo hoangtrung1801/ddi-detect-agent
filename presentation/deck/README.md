@@ -23,7 +23,7 @@ Then open http://localhost:8765/deck/ and press the start button (or click a sli
 
 ## Slide độc lập (một file mỗi slide)
 
-`slides-standalone/*.html`: mỗi slide là **một file duy nhất**, đã nhúng CSS, font Montserrat, ảnh và three.js (bundle bằng esbuild). Nhấp đúp là mở, không cần máy chủ hay mạng. Kết quả hiển thị trùng từng điểm ảnh với `slides/`.
+`slides-standalone/*.html`: mỗi slide là **một file duy nhất**, đã nhúng CSS, font Montserrat, ảnh và three.js (bundle bằng esbuild). Nhấp đúp là mở, không cần máy chủ hay mạng. Kết quả hiển thị trùng từng điểm ảnh với `slides/`. Mỗi file tự co giãn cho vừa khung chứa (cửa sổ trình duyệt, khung HTML khi nhúng vào Canva…), giữ đúng tỉ lệ 16:9; khung khác tỉ lệ thì có viền cùng màu nền.
 
 `slides/` vẫn là bản gốc để sửa. Sửa xong thì dựng lại:
 

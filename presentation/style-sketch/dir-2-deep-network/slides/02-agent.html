@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · How the agent works</title>
+<link rel="stylesheet" href="../../vendor/base.css">
+<style>
+  body {
+    font-family: "Sora", sans-serif; color: #fff;
+    background:
+      radial-gradient(1200px 500px at 50% 52%, rgba(26, 72, 160, .65), transparent 70%),
+      linear-gradient(180deg, #071737 0%, #0a1f4a 60%, #061431 100%);
+  }
+  h1 { position: absolute; left: 140px; top: 104px; font-size: 64px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+  h1 span { color: #8fb6ff; }
+  .lead { position: absolute; right: 140px; top: 118px; width: 560px; font-size: 24px; line-height: 1.5; color: #c6d6f5; }
+  canvas.gl { left: 0; top: 330px; width: 1920px; height: 300px; }
+  .st { position: absolute; top: 650px; width: 320px; transform: translateX(-50%); text-align: center; }
+  .st code { display: block; font-family: "Sora", monospace; font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .st p { font-size: 24px; line-height: 1.4; color: #b9cbef; }
+  .st.gate code { color: #ff9a8c; }
+  .bar { position: absolute; left: 140px; right: 140px; bottom: 80px; display: flex; justify-content: space-between; align-items: baseline;
+         padding-top: 28px; border-top: 1px solid rgba(160, 190, 255, .22); font-size: 26px; color: #c6d6f5; }
+  .bar b { font-size: 44px; font-weight: 700; color: #fff; margin-right: 14px; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+  <h1>The database decides.<br><span>The AI explains.</span></h1>
+  <p class="lead">A language model never sets the safety status of a drug pair. Code does; the model writes the explanation, and a guard checks it.</p>
+  <canvas class="gl" id="gl"></canvas>
+  <div id="st"></div>
+  <div class="bar">
+    <span><b>~3</b>agent turns per query</span>
+    <span><b>~20</b>LLM calls in the first prototype</span>
+    <span><b>0</b>severities set by the model</span>
+  </div>
+<script type="module">
+  import { renderPipeline } from "../../vendor/glass.js";
+  await document.fonts.ready;
+  const cv = document.getElementById("gl");
+  const pts = renderPipeline(cv, { n: 5, gate: 3, z: 14, spread: 16 });
+  const steps = [
+    ["resolve_drugs", "Brand names, typos and Vietnamese names to one database drug"],
+    ["check_interactions", "Every pair looked up in DDInter 2.0 (SQLite)"],
+    ["evidence", "DDInter pages and FDA labels, numbered [S1], [S2]…"],
+    ["guard", "Uncited claims deleted; severities locked"],
+    ["report", "Verdict, per-pair reasons, what to watch"],
+  ];
+  const box = cv.getBoundingClientRect(), host = document.getElementById("st");
+  pts.forEach((p, i) => {
+    const d = document.createElement("div");
+    d.className = "st" + (i === 3 ? " gate" : "");
+    d.style.left = box.left + p.x + "px";
+    d.innerHTML = `<code>${steps[i][0]}</code><p>${steps[i][1]}</p>`;
+    host.appendChild(d);
+  });
+  window.__ready = true;
+</script>
+</body>
+</html>

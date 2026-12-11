@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Cover</title>
+<link rel="stylesheet" href="../../vendor/base.css">
+<style>
+  body {
+    font-family: "Sora", sans-serif; color: #fff;
+    background:
+      radial-gradient(1000px 800px at 70% 50%, #15418f 0%, rgba(13, 44, 104, .6) 40%, transparent 75%),
+      linear-gradient(180deg, #071737 0%, #0a1f4a 60%, #061431 100%);
+  }
+  canvas.gl { left: 820px; top: 60px; width: 1100px; height: 960px; }
+  .lbl { position: absolute; font-size: 18px; font-weight: 600; color: #e7efff; white-space: nowrap; transform: translate(-50%, -150%);
+         padding: 4px 12px; border-radius: 999px; background: rgba(9, 28, 66, .72); border: 1px solid rgba(160, 190, 255, .28); }
+  .lbl.major { color: #ffd3cd; border-color: rgba(255, 128, 110, .55); }
+  .centre { position: absolute; font-size: 20px; font-weight: 700; letter-spacing: .02em; transform: translate(-50%, 0); color: #fff; }
+  .brand { position: absolute; left: 140px; top: 110px; display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 600; letter-spacing: .14em; color: #a9c3f5; }
+  .brand svg { width: 36px; height: 36px; }
+  h1 { position: absolute; left: 132px; top: 300px; font-size: 140px; font-weight: 800; letter-spacing: -.045em; line-height: .9; }
+  .sub { position: absolute; left: 140px; top: 460px; width: 640px; font-size: 32px; line-height: 1.4; color: #c6d6f5; }
+  .fact { position: absolute; left: 140px; top: 700px; width: 600px; display: flex; gap: 28px; align-items: flex-start;
+          padding-top: 32px; border-top: 1px solid rgba(160, 190, 255, .25); }
+  .fact .num { font-size: 96px; font-weight: 700; line-height: .9; letter-spacing: -.03em; color: #fff; }
+  .fact p { font-size: 24px; line-height: 1.4; color: #c6d6f5; padding-top: 6px; }
+  .fact p b { color: #ff9a8c; font-weight: 600; }
+  .legend { position: absolute; right: 120px; bottom: 70px; display: flex; gap: 30px; font-size: 18px; color: #a9c3f5; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 10px; vertical-align: -1px; }
+  .foot { position: absolute; left: 140px; bottom: 70px; font-size: 20px; color: #7f9bd1; }
+</style>
+</head>
+<body>
+  <canvas class="gl" id="gl"></canvas>
+  <div id="labels"></div>
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="#a9c3f5" stroke-width="2" stroke-linecap="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>MEDLENS · 2026</div>
+  <h1>MEDLENS</h1>
+  <p class="sub">An AI agent that checks drug–drug interactions, grounded in DDInter 2.0</p>
+  <div class="fact">
+    <div class="num">864</div>
+    <p>drugs interact with warfarin in DDInter’s category exports. <b>133 are Major.</b> The network on the right shows 22 common ones.</p>
+  </div>
+  <div class="foot">[Team name] · [Course / event]</div>
+  <div class="legend"><span><i style="background:#ff6f61"></i>Major</span><span><i style="background:#4c8dff"></i>Moderate</span><span><i style="background:#bfd6ff"></i>Minor</span></div>
+<script type="module">
+  import { renderNetwork, WARFARIN_PARTNERS } from "../../vendor/glass.js";
+  await document.fonts.ready;
+  const cv = document.getElementById("gl");
+  const anchors = renderNetwork(cv, { partners: WARFARIN_PARTNERS, z: 14.5, spinY: 0.5 });
+  const box = cv.getBoundingClientRect(), host = document.getElementById("labels");
+  // label the Major partners and a few others that sit in front, so the figure stays readable
+  const show = new Set(["Ibuprofen", "Amiodarone", "Fluconazole", "Clopidogrel", "Naproxen", "Heparin", "Acetaminophen", "Omeprazole", "Simvastatin"]);
+  const placed = [];
+  anchors.filter((a) => show.has(a.name)).forEach((a) => {
+    if (placed.some((p) => Math.abs(p.x - a.x) < 170 && Math.abs(p.y - a.y) < 44)) return; // skip a label that would collide
+    placed.push(a);
+    const el = document.createElement("span");
+    el.className = "lbl" + (a.level === "Major" ? " major" : "");
+    el.textContent = a.name;
+    el.style.left = box.left + a.x + "px"; el.style.top = box.top + a.y + "px";
+    host.appendChild(el);
+  });
+  const c = document.createElement("span");
+  c.className = "centre"; c.textContent = "Warfarin";
+  c.style.left = box.left + box.width / 2 + "px"; c.style.top = box.top + box.height / 2 + 70 + "px";
+  host.appendChild(c);
+  window.__ready = true;
+</script>
+</body>
+</html>

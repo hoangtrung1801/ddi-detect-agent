@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · How the agent works</title>
+<link rel="stylesheet" href="../../vendor/base.css">
+<style>
+  body {
+    font-family: "Montserrat", sans-serif; color: #17407f;
+    background:
+      radial-gradient(900px 700px at 90% 90%, rgba(196,216,245,.9), transparent 60%),
+      radial-gradient(700px 600px at 30% 20%, #ffffff, transparent 70%),
+      linear-gradient(150deg, #eef4fb 0%, #e3ecf8 100%);
+  }
+  h1 { position: absolute; left: 150px; top: 96px; font-size: 60px; font-weight: 700; line-height: 1.12; letter-spacing: -.01em; color: #17407f; }
+  h1 span { color: #3a76d8; }
+  .lead { position: absolute; left: 1060px; top: 120px; width: 700px; font-size: 26px; line-height: 1.45; font-weight: 500; color: #3c5f99; }
+  canvas.gl { left: -150px; top: 170px; width: 720px; height: 900px; }
+  .grid { position: absolute; left: 600px; top: 330px; width: 1170px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .c {
+    position: relative; height: 262px; border-radius: 26px; padding: 34px 40px; color: #fff;
+    background: linear-gradient(140deg, #2d62b8 0%, #1d4a96 100%);
+    box-shadow: 0 24px 50px rgba(23, 64, 127, .22), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .c h3 { font-size: 32px; font-weight: 700; line-height: 1.15; margin-bottom: 14px; }
+  .c p { font-size: 24px; line-height: 1.38; font-weight: 500; color: #dbe7ff; width: 80%; }
+  .c code { font-family: inherit; font-weight: 700; color: #fff; }
+  .c .n { position: absolute; right: 34px; bottom: 22px; font-size: 64px; font-weight: 400; color: #fff; opacity: .95; }
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 104px; display: flex; align-items: center; padding: 0 150px;
+    background: linear-gradient(90deg, #1b4589, #275aaa); color: #e4eeff; font-size: 26px; font-weight: 500;
+  }
+  .band b { color: #fff; font-weight: 700; margin-right: 12px; }
+</style>
+</head>
+<body>
+  <h1>The database decides.<br><span>The AI explains.</span></h1>
+  <p class="lead">Four tools, one rule: a language model never sets the safety status of a drug pair.</p>
+  <canvas class="gl" id="gl"></canvas>
+  <div class="grid">
+    <div class="c"><h3>Resolve every drug</h3><p>Brand names and misspellings mapped by exact match, alias, then vector search</p><div class="n">01</div></div>
+    <div class="c"><h3>Check every pair</h3><p>SQLite lookup in DDInter 2.0; the severity is set by code, never by the model</p><div class="n">02</div></div>
+    <div class="c"><h3>Gather evidence</h3><p>DDInter pages, their references and FDA labels, each given an ID such as [S1]</p><div class="n">03</div></div>
+    <div class="c"><h3>Guard the report</h3><p>Any claim without a valid citation is deleted before the user sees the report</p><div class="n">04</div></div>
+  </div>
+  <div class="band"><b>Result:</b> about 3 agent turns per query, down from ~20 LLM calls in the first prototype</div>
+<script type="module">
+  import { renderMolecule } from "../../vendor/glass.js";
+  await document.fonts.ready;
+  renderMolecule(document.getElementById("gl"), { seed: 11, atoms: 18, z: 13, tilt: 0.3 });
+  window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · Cover</title>
+<link rel="stylesheet" href="../../vendor/base.css">
+<style>
+  body {
+    font-family: "Montserrat", sans-serif; color: #fff;
+    background:
+      radial-gradient(900px 600px at 85% 10%, rgba(255,255,255,.9), transparent 60%),
+      radial-gradient(800px 700px at 10% 95%, rgba(255,255,255,.75), transparent 60%),
+      linear-gradient(160deg, #d6e3f4 0%, #eef3fa 45%, #cfdcef 100%);
+  }
+  .card {
+    position: absolute; left: 96px; top: 84px; width: 1728px; height: 800px; border-radius: 44px; overflow: hidden;
+    background: radial-gradient(1100px 700px at 70% 30%, #2f6bc4 0%, #1f4f9c 45%, #173f82 100%);
+    box-shadow: 0 40px 80px rgba(17, 49, 105, .28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .card::after { /* faint network lines in the card, echoing the capsule's contents */
+    content: ""; position: absolute; inset: 0; opacity: .14;
+    background-image: radial-gradient(circle at 1px 1px, #cfe0ff 1.5px, transparent 0);
+    background-size: 46px 46px; mask-image: radial-gradient(700px 500px at 72% 40%, #000, transparent 75%);
+  }
+  .brand { position: absolute; left: 160px; top: 140px; display: flex; align-items: center; gap: 16px; z-index: 3; }
+  .brand svg { width: 44px; height: 44px; }
+  .brand span { font-weight: 700; font-size: 20px; letter-spacing: .08em; line-height: 1.15; }
+  .year { position: absolute; right: 160px; top: 148px; font-size: 22px; font-weight: 500; opacity: .85; z-index: 3; }
+  .w1, .w2 { position: absolute; font-weight: 800; font-size: 232px; letter-spacing: -.02em; line-height: .9; z-index: 3; }
+  .w1 { left: 150px; top: 290px; }
+  .w2 { left: 1010px; top: 560px; text-shadow: 0 10px 40px rgba(10,30,80,.35); }
+  .lede { position: absolute; left: 160px; top: 520px; width: 560px; font-size: 28px; font-weight: 500; line-height: 1.4; color: #e4eeff; z-index: 3; }
+  .lede b { color: #fff; font-weight: 700; }
+  canvas.gl { left: 640px; top: 20px; width: 1000px; height: 1000px; z-index: 2; }
+  .foot { position: absolute; left: 160px; right: 160px; bottom: 58px; display: flex; justify-content: space-between; font-size: 22px; font-weight: 600; color: #1d4486; }
+  .foot span:last-child { font-weight: 500; color: #3c5f99; }
+</style>
+</head>
+<body>
+  <div class="card"></div>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+    <span>MED-<br>LENS</span>
+  </div>
+  <div class="year">2026</div>
+  <div class="w1">MED</div>
+  <p class="lede">An AI agent that checks <b>drug–drug interactions</b>, grounded in the DDInter 2.0 database</p>
+  <canvas class="gl" id="gl"></canvas>
+  <div class="w2">LENS</div>
+  <div class="foot"><span>[Team name] · [Course / event]</span><span>ddi-detect-agent.pages.dev</span></div>
+<script type="module">
+  import { renderCapsule } from "../../vendor/glass.js";
+  await document.fonts.ready;
+  renderCapsule(document.getElementById("gl"), { tilt: -0.68, z: 9.6, spin: 0.4, nodes: 34 });
+  window.__ready = true;
+</script>
+</body>
+</html>

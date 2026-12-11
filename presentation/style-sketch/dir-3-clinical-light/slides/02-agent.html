@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MEDLENS · How the agent works</title>
+<link rel="stylesheet" href="../../vendor/base.css">
+<style>
+  body {
+    font-family: "Jakarta", sans-serif; color: #0d2b5e;
+    background: linear-gradient(120deg, #f7fafd 0%, #edf3fa 100%);
+  }
+  h1 { position: absolute; left: 140px; top: 110px; width: 760px; font-size: 66px; font-weight: 800; letter-spacing: -.035em; line-height: 1.06; }
+  h1 span { color: #2a63c4; }
+  ol { position: absolute; left: 140px; top: 380px; width: 720px; list-style: none; }
+  li { position: relative; padding: 0 0 34px 76px; }
+  li::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: #c9d9ef; }
+  li:last-child::before { display: none; }
+  li b { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+         font-size: 20px; font-weight: 700; color: #fff; background: radial-gradient(circle at 35% 30%, #6fa2ff, #1d4f9c 70%); box-shadow: 0 8px 18px rgba(29, 79, 156, .3); }
+  li h3 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6px; }
+  li p { font-size: 24px; line-height: 1.4; color: #3d5680; }
+  .panel { position: absolute; left: 980px; top: 110px; width: 820px; height: 860px; border-radius: 32px; background: #fff;
+           box-shadow: 0 40px 90px rgba(13, 43, 94, .14), 0 0 0 1px rgba(13, 43, 94, .05); overflow: hidden; }
+  .crop { position: absolute; left: 40px; top: 40px; width: 740px; height: 536px; border-radius: 20px; overflow: hidden; border: 1px solid #e3ebf6; }
+  .crop img { position: absolute; width: 1283px; left: -129px; top: -204px; }
+  .call { position: absolute; left: 40px; width: 740px; display: flex; gap: 20px; align-items: flex-start; }
+  .call i { flex: none; width: 14px; height: 14px; margin-top: 10px; border-radius: 50%; background: #2a63c4; box-shadow: 0 0 0 6px #e1ebfa; }
+  .call p { font-size: 24px; line-height: 1.4; color: #3d5680; }
+  .call p strong { color: #0d2b5e; }
+  .src { position: absolute; left: 40px; bottom: 30px; font-size: 18px; color: #5a6f93; }
+</style>
+</head>
+<body>
+  <h1>The database decides. <span>The AI explains.</span></h1>
+  <ol>
+    <li><b>1</b><h3>Resolve every drug</h3><p>Brand names and typos mapped by exact match, alias, then vector search.</p></li>
+    <li><b>2</b><h3>Check every pair</h3><p>Looked up in DDInter 2.0. The severity is set by code.</p></li>
+    <li><b>3</b><h3>Gather evidence</h3><p>DDInter pages and FDA labels, numbered [S1], [S2]…</p></li>
+    <li><b>4</b><h3>Guard the report</h3><p>Uncited claims are deleted before the user sees them.</p></li>
+  </ol>
+  <div class="panel">
+    <div class="crop"><img src="../../assets/result-warfarin-ibuprofen.png" alt="Verdict: Warfarin and Ibuprofen should not be combined, high risk"></div>
+    <div class="call" style="top: 600px"><i></i><p><strong>“High risk” comes from DDInter (Major),</strong> not from the model. The model can’t change it.</p></div>
+    <div class="call" style="top: 700px"><i></i><p><strong>The advice is specific:</strong> monitor INR, watch for black stools, discuss bleeding risk with the prescriber.</p></div>
+    <div class="src">Real output, ddi-detect-agent.pages.dev, Dec 2026</div>
+  </div>
+</body>
+<script>window.__ready = true;</script>
+</html>

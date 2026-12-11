@@ -1,0 +1,17 @@
+@font-face { font-family: "Montserrat"; src: url(fonts/montserrat-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Montserrat"; src: url(fonts/montserrat-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Montserrat"; src: url(fonts/montserrat-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Montserrat"; src: url(fonts/montserrat-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Montserrat"; src: url(fonts/montserrat-latin-800-normal.woff2) format("woff2"); font-weight: 800; }
+@font-face { font-family: "Sora"; src: url(fonts/sora-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Sora"; src: url(fonts/sora-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Sora"; src: url(fonts/sora-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Sora"; src: url(fonts/sora-latin-800-normal.woff2) format("woff2"); font-weight: 800; }
+@font-face { font-family: "Jakarta"; src: url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Jakarta"; src: url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Jakarta"; src: url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Jakarta"; src: url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); font-weight: 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { position: relative; -webkit-font-smoothing: antialiased; }
+canvas.gl { position: absolute; display: block; pointer-events: none; }

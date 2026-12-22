@@ -24,11 +24,14 @@ const SEVERITY_ROWS = [
 const FAQ = [
   {
     q: "Dữ liệu tương tác lấy từ đâu?",
-    a: "Từ [NGUỒN DỮ LIỆU TƯƠNG TÁC]. AI chỉ diễn giải những gì có trong dữ liệu, và mỗi thuốc có liên kết tham khảo (ưu tiên Nhà thuốc Long Châu, sau đó Drugs.com) để bạn tự đối chiếu.",
+    a: "Từ cơ sở dữ liệu DDInter 2.0 (295.164 cặp tương tác của 2.276 thuốc, gồm 160.235 cặp từ bộ dữ liệu CSV gốc và 134.929 cặp bổ sung từ website ddinter2.scbdd.com). AI chỉ diễn giải những gì có trong dữ liệu, và mỗi thuốc có liên kết tham khảo (ưu tiên Nhà thuốc Long Châu, sau đó Drugs.com) để bạn tự đối chiếu.",
   },
   { q: "“Chưa có dữ liệu” có nghĩa là an toàn?", a: "Không. Nó chỉ có nghĩa là cơ sở dữ liệu chưa ghi nhận cặp đó. Hãy hỏi dược sĩ nếu bạn còn lo lắng." },
   { q: "Tôi có cần tạo tài khoản?", a: "Không cần để kiểm tra. Tài khoản chỉ dùng để lưu tủ thuốc và lịch sử kiểm tra." },
-  { q: "Ảnh tôi tải lên được xử lý thế nào?", a: "[CHÍNH SÁCH LƯU TRỮ ẢNH — thời gian lưu, ai có quyền xem]." },
+  {
+    q: "Ảnh tôi tải lên được xử lý thế nào?",
+    a: "Trình duyệt có thể chuyển đổi hoặc thu nhỏ ảnh rồi gửi tới máy chủ MEDLENS để đọc tên thuốc qua API của OpenAI. Mã nguồn ứng dụng không lưu ảnh trên trình duyệt hay trên máy chủ (chỉ giữ bản xem trước trong phiên hiện tại cho đến khi bạn xóa hoặc tải lại trang). Thời gian lưu trữ và xử lý dữ liệu phía nhà cung cấp API hoặc hạ tầng mạng tuân theo chính sách của các đơn vị đó.",
+  },
   {
     q: "AI có thể sai không?",
     a: "Có. AI có thể đọc nhầm tên thuốc hoặc diễn giải chưa chính xác. Luôn kiểm tra tên thuốc đã nhận diện và hỏi chuyên gia trước khi thay đổi cách dùng thuốc.",
